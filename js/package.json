@@ -1,0 +1,15 @@
+{
+  "name": "openhalal",
+  "version": "0.1.0",
+  "description": "Explainable halal screening of food ingredient lists in 8 languages. Never says halal without a certification.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "engine.js", "index.d.ts", "rules.json"],
+  "scripts": {
+    "pretest": "node -e \"require('fs').copyFileSync('../data/rules.json','rules.json')\"",
+    "test": "node --test test.js"
+  },
+  "keywords": ["halal", "food", "ingredients", "open-food-facts", "e-numbers", "allergens", "muslim", "barcode"],
+  "license": "MIT",
+  "engines": {"node": ">=18"}
+}

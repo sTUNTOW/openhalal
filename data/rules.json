@@ -1,0 +1,208 @@
+{
+  "version": "0.1.0",
+  "about": "Ingredient rules for halal screening. Patterns are matched against text that was lower-cased and stripped of accents (see normalize in each implementation). A rule never says a product is halal: only a certification label can.",
+  "levels": {
+    "haram": "Forbidden ingredient found.",
+    "doubtful": "Origin unknown or scholars disagree: check the manufacturer or a certification."
+  },
+  "rules": [
+    {
+      "id": "pork-gelatin",
+      "level": "haram",
+      "pattern": "gelatine (de )?porc|gelatine porcine|pork gelatine?|schweinegelatine|gelatine vom schwein|varkensgelatine|domuz jelatini|gelatina de cerdo|gelatina (di maiale|suina)",
+      "explanation": {
+        "en": "Pork gelatin.",
+        "fr": "Gélatine de porc."
+      }
+    },
+    {
+      "id": "pork-gelatin-ar",
+      "level": "haram",
+      "pattern": "جيلاتين (ال)?خنزير",
+      "explanation": {
+        "en": "Pork gelatin.",
+        "fr": "Gélatine de porc."
+      }
+    },
+    {
+      "id": "pork",
+      "level": "haram",
+      "pattern": "\\b(porc|porcine?s?|cochon|pork|pig|pigs|swine|lard|saindoux|jambon|bacon|lardons?|chorizo|salami|pancetta|coppa|mortadelle|mortadella|ham|gammon|prosciutto|speck|guanciale|pepperoni|schwein\\w*|schinken|varken\\w*|spek|domuz\\w*|cerdo|jamon|maiale|suino|suina|strutto)\\b",
+      "explanation": {
+        "en": "Pork meat or fat.",
+        "fr": "Viande ou graisse de porc."
+      }
+    },
+    {
+      "id": "pork-ar",
+      "level": "haram",
+      "pattern": "خنزير",
+      "explanation": {
+        "en": "Pork meat or fat.",
+        "fr": "Viande ou graisse de porc."
+      }
+    },
+    {
+      "id": "alcohol",
+      "level": "haram",
+      "pattern": "\\b(alcool|alcohol|alkohol|alkol|alcol|ethanol|vin|wine|wein|wijn|sarap|vino|biere|beer|bier|bira|cerveza|birra|rhum|rum|whisky|whiskey|vodka|cognac|armagnac|calvados|kirsch|liqueur|likor|likeur|licor|liquore|brandy|weinbrand|branntwein|jenever|porto|marsala|sherry|sake|champagne|sekt|cidre|hard cider|spiritueux|grand marnier|amaretto|eau-de-vie|raki)\\b",
+      "explanation": {
+        "en": "Contains alcohol (an alcoholic drink used as an ingredient).",
+        "fr": "Contient de l’alcool (boisson alcoolisée utilisée comme ingrédient)."
+      }
+    },
+    {
+      "id": "alcohol-ar",
+      "level": "haram",
+      "pattern": "كحول|نبيذ|خمر",
+      "explanation": {
+        "en": "Contains alcohol (an alcoholic drink used as an ingredient).",
+        "fr": "Contient de l’alcool (boisson alcoolisée utilisée comme ingrédient)."
+      }
+    },
+    {
+      "id": "gelatin",
+      "level": "doubtful",
+      "pattern": "\\bgelatine\\b|\\bgelatin\\b|\\bjelatin\\b|\\bgelatina\\b|\\be ?441\\b|جيلاتين",
+      "explanation": {
+        "en": "Gelatin of unstated origin: often pork in Europe, unless it says halal beef or fish.",
+        "fr": "Gélatine d’origine non précisée : souvent de porc en Europe, sauf mention bœuf halal ou poisson."
+      }
+    },
+    {
+      "id": "carmine",
+      "level": "doubtful",
+      "pattern": "\\bcarmin\\w*|\\bkarmin\\w*|\\bcochenille|\\bcochineal|\\be ?120\\b",
+      "explanation": {
+        "en": "Carmine (E120), a colouring made from insects: scholars disagree.",
+        "fr": "Carmin (E120), colorant fait à partir d’insectes : avis divergents."
+      }
+    },
+    {
+      "id": "rennet",
+      "level": "doubtful",
+      "pattern": "\\bpresure\\b|\\brennet\\b|\\blab\\b|\\bstremsel\\b|\\bcuajo\\b|\\bcaglio\\b|peynir mayasi",
+      "explanation": {
+        "en": "Rennet: may come from an animal not slaughtered according to the rite.",
+        "fr": "Présure : peut venir d’un animal non abattu selon le rite."
+      }
+    },
+    {
+      "id": "animal-origin-additive",
+      "level": "doubtful",
+      "pattern": "\\be ?(471|472[a-f]?|473|474|475|476|477|481|482|483|491|492|493|494|495|570|572|631|635|904|920|542)\\b|mono- ?(et|and|und|en|y|e) ?diglycerid\\w*|stearate|glycerol|glycerine?|shellac|schellack|gomme-laque|cysteine|l-cysteine",
+      "explanation": {
+        "en": "Additive that may be of animal origin (possibly pork) when the manufacturer does not say.",
+        "fr": "Additif qui peut être d’origine animale (porc possible) si le fabricant ne précise pas."
+      }
+    },
+    {
+      "id": "animal-fat",
+      "level": "doubtful",
+      "pattern": "\\b(graisse|matiere grasse|suif|graisse animale|animal fat|tallow|tierisches fett|rindertalg|dierlijk vet|hayvansal yag|grasa animal|grasso animale)( animale)?\\b(?! vegetale)",
+      "explanation": {
+        "en": "Fat of unstated origin.",
+        "fr": "Graisse dont l’origine n’est pas précisée."
+      }
+    },
+    {
+      "id": "meat",
+      "level": "doubtful",
+      "pattern": "\\b(poulet|dinde|boeuf|veau|agneau|mouton|canard|viande|volaille|chicken|beef|turkey|lamb|mutton|veal|duck|meat|poultry|merguez|kebab|rinder\\w*|rindfleisch|vom rind|huhn|hahnchen|hendl|pute|truthahn|lamm|kalb\\w*|fleisch\\w*|gefluegel|geflugel|kip|kalkoen|rundvlees|vlees|gevogelte|tavuk|hindi|dana|sigir|kuzu|pollo|pavo|ternera|vacuno|carne|cordero|manzo|vitello|agnello|tacchino)\\b",
+      "explanation": {
+        "en": "Contains meat: without halal certification, the slaughter is not guaranteed.",
+        "fr": "Contient de la viande : sans certification halal, l’abattage n’est pas garanti."
+      }
+    },
+    {
+      "id": "alcohol-flavouring",
+      "level": "doubtful",
+      "pattern": "arome_alcool_\\w+",
+      "explanation": {
+        "en": "Alcohol flavouring: may contain alcohol.",
+        "fr": "Arôme d’alcool : peut contenir de l’alcool."
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "vinegar",
+      "pattern": "vinaigre (de vin|balsamique)|(red |white )?wine vinegar|vinaigre de cidre|cider vinegar|weinessig|branntweinessig|wijnazijn|vinagre de vino|aceto (di vino|balsamico)|sarap sirkesi|uzum sirkesi",
+      "why": "Vinegar made from wine is permitted by most scholars once the alcohol has turned into acid."
+    },
+    {
+      "id": "halal-gelatin",
+      "pattern": "gelatine (de )?(boeuf|bovine) halal|gelatine de poisson|fish gelatine?|gelatine (bovine )?certifiee halal|halal (beef |bovine )?gelatine?|rindergelatine halal|fischgelatine",
+      "why": "Gelatin with a stated halal source."
+    },
+    {
+      "id": "alcohol-free",
+      "pattern": "sans (alcool|gelatine|porc)|alcohol[- ]free|non[- ]alcoholic|alkoholfrei|alcoholvrij|alkolsuz|sin alcohol|senza alcol|sugar alcohols?|zuckeralkohol",
+      "why": "Negations and sugar alcohols (polyols such as maltitol) are not alcoholic drinks."
+    },
+    {
+      "id": "plant-butter",
+      "pattern": "\\b(coconut|kokos|cocoa|cacao|kakao|shea|peanut|nut|vegetable|plant|soy|soja) (butter|cream|milk|fat)\\b",
+      "why": "Plant fats are not animal fat."
+    }
+  ],
+  "flavourings": [
+    {
+      "pattern": "\\baromes? (naturels? )?(de |d.)(rhum|vin|cognac|whisky|biere|liqueur|kirsch|amaretto)\\b",
+      "group": 3
+    },
+    {
+      "pattern": "\\b(rum|wine|brandy|whisky|cognac|liqueur)[ -](flavou?rings?|aromas?|extracts?)\\b|\\b(rum|wein)-?aroma\\b",
+      "group": [
+        1,
+        3
+      ]
+    }
+  ],
+  "halal_labels": [
+    "en:halal",
+    "fr:halal",
+    "fr:avs",
+    "fr:achahada",
+    "fr:halal-avs",
+    "en:halal-certified",
+    "fr:certifie-halal",
+    "fr:hfa",
+    "en:hmc"
+  ],
+  "accents": {
+    "à": "a",
+    "â": "a",
+    "ä": "a",
+    "á": "a",
+    "å": "a",
+    "ã": "a",
+    "é": "e",
+    "è": "e",
+    "ê": "e",
+    "ë": "e",
+    "î": "i",
+    "ï": "i",
+    "í": "i",
+    "ì": "i",
+    "ı": "i",
+    "ô": "o",
+    "ö": "o",
+    "ó": "o",
+    "ò": "o",
+    "ø": "o",
+    "õ": "o",
+    "ù": "u",
+    "û": "u",
+    "ü": "u",
+    "ú": "u",
+    "ç": "c",
+    "ş": "s",
+    "ğ": "g",
+    "ñ": "n",
+    "ß": "ss",
+    "œ": "oe",
+    "æ": "ae",
+    "’": "'"
+  }
+}

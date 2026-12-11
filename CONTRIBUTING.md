@@ -1,0 +1,36 @@
+# Contributing to OpenHalal
+
+Thank you. Most improvements here need no programming: a missing word, a new language, a false alarm, a better explanation.
+
+## The golden rules
+
+1. **Never more confident than the evidence.** If an ingredient *can* be of pork or alcohol origin but the label does not say, it is `doubtful`, not `haram`. Only a certification label makes a product `halal_certified`.
+2. **Every change comes with a test.** Add a case to [`tests/cases.json`](tests/cases.json), ideally copied from a real product (give the barcode in the `name`).
+3. **Cite when you can.** For a ruling on an additive (E120, E471, rennet…), link a certifier or a published opinion in your pull request.
+
+## Add a word or a language
+
+1. Open [`data/rules.json`](data/rules.json).
+2. Find the rule (`pork`, `alcohol`, `gelatin`, `meat`…) and add your word to its `pattern`, **lower-case and without accents** (`yağ` → `yag`).
+3. If a word causes a false alarm (like *porcini* mushrooms or *wine vinegar*), add it to `exceptions` instead.
+4. If you add a language, add its translation to the `explanation` of each rule (`"tr": "..."`).
+5. Add at least one test case that fails before your change and passes after.
+
+## Run the tests
+
+```bash
+cd python && pip install pytest && python -m pytest tests     # Python
+cd js && npm test                                             # JavaScript
+```
+
+Both implementations must pass the same cases.
+
+## Code changes
+
+- Python lives in `python/openhalal/`, JavaScript in `js/engine.js`. Keep them in step: a change to one needs the same change to the other.
+- No runtime dependencies, no network calls in the engine.
+- Keep `rules.json` the single source of truth. `npm test` copies it into the JS package; CI copies it into the web demo.
+
+## Pull requests
+
+Small and focused is best: one language or one additive per pull request. Describe a real product it fixes. Be kind in reviews: people here follow different schools and certifiers, and the rules aim to report facts (“contains gelatin of unstated origin”), not to settle debates.

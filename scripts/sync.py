@@ -1,0 +1,13 @@
+"""Copy the single source of truth (data/rules.json, README.md) into each package before a build.
+
+    python scripts/sync.py
+"""
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for dest in ("python/openhalal/rules.json", "js/rules.json", "web/rules.json"):
+    shutil.copyfile(ROOT / "data/rules.json", ROOT / dest)
+shutil.copyfile(ROOT / "js/engine.js", ROOT / "web/engine.js")
+shutil.copyfile(ROOT / "README.md", ROOT / "python/README.md")
+print("synced")

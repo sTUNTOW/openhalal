@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openhalal"
+version = "0.1.0"
+description = "Explainable halal screening of food ingredient lists in 8 languages. Never says halal without a certification."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["halal", "food", "ingredients", "open-food-facts", "e-numbers", "muslim", "barcode"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries",
+  "Intended Audience :: Developers",
+]
+
+[project.scripts]
+openhalal = "openhalal.__main__:main"
+
+[tool.setuptools]
+packages = ["openhalal"]
+
+[tool.setuptools.package-data]
+openhalal = ["rules.json"]
