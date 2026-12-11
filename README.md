@@ -104,6 +104,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled **good firs
 Thank you to everyone who improved OpenHalal:
 
 - [@trihatmojo](https://github.com/trihatmojo): halal certifier labels from the Open Food Facts taxonomy (#13)
+- [@bugs0000](https://github.com/bugs0000): JSON schema and validator for the rules file, run in CI (#12)
 
 Your name goes here with your first merged pull request.
 

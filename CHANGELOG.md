@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- data/rules.schema.json and scripts/validate_rules.py: the rules file is validated against a JSON schema in CI, with clear error paths, thanks to @bugs0000 (#12).
+
 ## 0.3.2
 
 - The npm package now includes the README, so the npm page shows the documentation.
