@@ -10,4 +10,5 @@ for dest in ("python/openhalal/rules.json", "js/rules.json", "web/rules.json"):
     shutil.copyfile(ROOT / "data/rules.json", ROOT / dest)
 shutil.copyfile(ROOT / "js/engine.js", ROOT / "web/engine.js")
 shutil.copyfile(ROOT / "README.md", ROOT / "python/README.md")
+shutil.copyfile(ROOT / "README.md", ROOT / "js/README.md")
 print("synced")

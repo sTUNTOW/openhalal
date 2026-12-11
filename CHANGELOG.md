@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- The npm package now includes the README, so the npm page shows the documentation.
+
 ## 0.3.1
 
 - 14 more halal certifier labels from the Open Food Facts taxonomy (AVS, Grande Mosquée de Lyon, SFCVH, HFA, HFCE, IFANCA…), thanks to @trihatmojo (#13).

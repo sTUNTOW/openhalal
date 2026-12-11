@@ -1,5 +1,7 @@
 # OpenHalal
 
+[![PyPI](https://img.shields.io/pypi/v/openhalal)](https://pypi.org/project/openhalal/) [![npm](https://img.shields.io/npm/v/openhalal)](https://www.npmjs.com/package/openhalal) [![tests](https://github.com/sTUNTOW/openhalal/actions/workflows/test.yml/badge.svg)](https://github.com/sTUNTOW/openhalal/actions/workflows/test.yml)
+
 **Explainable halal screening of food ingredient lists, in 8 languages.**
 
 Give it an ingredient list or a barcode. It finds pork, alcohol and doubtful additives, and says *why*, word by word.

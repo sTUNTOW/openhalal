@@ -1,18 +1,39 @@
 {
   "name": "openhalal",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Explainable halal screening of food ingredient lists in 8 languages. Never says halal without a certification.",
   "main": "index.js",
   "types": "index.d.ts",
-  "files": ["index.js", "engine.js", "index.d.ts", "rules.json"],
+  "files": [
+    "index.js",
+    "engine.js",
+    "index.d.ts",
+    "rules.json",
+    "README.md"
+  ],
   "scripts": {
-    "pretest": "node -e \"require('fs').copyFileSync('../data/rules.json','rules.json')\"",
+    "pretest": "node -e \"const f=require('fs');f.copyFileSync('../data/rules.json','rules.json');f.copyFileSync('../README.md','README.md')\"",
     "test": "node --test test.js"
   },
-  "keywords": ["halal", "food", "ingredients", "open-food-facts", "e-numbers", "allergens", "muslim", "barcode"],
+  "keywords": [
+    "halal",
+    "food",
+    "ingredients",
+    "open-food-facts",
+    "e-numbers",
+    "allergens",
+    "muslim",
+    "barcode"
+  ],
   "license": "MIT",
-  "repository": {"type": "git", "url": "git+https://github.com/sTUNTOW/openhalal.git", "directory": "js"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sTUNTOW/openhalal.git",
+    "directory": "js"
+  },
   "homepage": "https://sTUNTOW.github.io/openhalal/",
   "bugs": "https://github.com/sTUNTOW/openhalal/issues",
-  "engines": {"node": ">=18"}
+  "engines": {
+    "node": ">=18"
+  }
 }
