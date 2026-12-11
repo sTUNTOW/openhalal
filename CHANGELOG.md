@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 14 more halal certifier labels from the Open Food Facts taxonomy (AVS, Grande Mosquée de Lyon, SFCVH, HFA, HFCE, IFANCA…), thanks to @trihatmojo (#13).
+
 ## 0.3.0
 
 - **Alcohol of unstated origin is now doubtful, not haram.** Wine, beer and spirits stay haram (khamr, no disagreement). Plain "alcohol" or "ethanol" on a label, often a solvent in flavourings, is a point where scholars differ (Hanafi school, MUI and MUIS allow small non-intoxicating amounts of non-khamr ethanol), so OpenHalal now says doubtful and explains why.

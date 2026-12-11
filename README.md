@@ -97,6 +97,14 @@ The project lives on its contributors: people who know a language, an additive, 
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled **good first issue**.
 
+## Contributors
+
+Thank you to everyone who improved OpenHalal:
+
+- [@trihatmojo](https://github.com/trihatmojo): halal certifier labels from the Open Food Facts taxonomy (#13)
+
+Your name goes here with your first merged pull request.
+
 ## Used by
 
 - [Scanner Halal](https://play.google.com/store/apps/details?id=com.stwgaro.autoadmin), Android barcode scanner (the engine OpenHalal was extracted from).
