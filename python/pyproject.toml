@@ -17,6 +17,11 @@ classifiers = [
   "Intended Audience :: Developers",
 ]
 
+[project.urls]
+Homepage = "https://sTUNTOW.github.io/openhalal/"
+Source = "https://github.com/sTUNTOW/openhalal"
+Issues = "https://github.com/sTUNTOW/openhalal/issues"
+
 [project.scripts]
 openhalal = "openhalal.__main__:main"
 

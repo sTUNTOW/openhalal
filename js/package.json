@@ -11,5 +11,8 @@
   },
   "keywords": ["halal", "food", "ingredients", "open-food-facts", "e-numbers", "allergens", "muslim", "barcode"],
   "license": "MIT",
+  "repository": {"type": "git", "url": "git+https://github.com/sTUNTOW/openhalal.git", "directory": "js"},
+  "homepage": "https://sTUNTOW.github.io/openhalal/",
+  "bugs": "https://github.com/sTUNTOW/openhalal/issues",
   "engines": {"node": ">=18"}
 }

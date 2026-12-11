@@ -12,7 +12,7 @@ HARAM
   - [doubtful] rum flavouring: Alcohol flavouring: may contain alcohol.
 ```
 
-**[Try it in your browser →](https://open-halal.github.io/openhalal/)**
+**[Try it in your browser →](https://sTUNTOW.github.io/openhalal/)**
 
 ## Why
 
