@@ -250,7 +250,21 @@
     "en:halal-certified",
     "fr:certifie-halal",
     "fr:hfa",
-    "en:hmc"
+    "en:hmc",
+    "en:halal-food-authority",
+    "en:halal-monitoring-committee",
+    "en:halal-food-council-of-europe",
+    "en:islamic-food-and-nutrition-council-of-america",
+    "en:islamic-food-and-nutrition-council-of-canada",
+    "en:muslim-consumer-group",
+    "en:the-central-islamic-committee-of-thailand",
+    "en:junta-islamica",
+    "en:eurohalal",
+    "en:shandong-halal-certification-service",
+    "en:alraid-halal-research-and-certification-center",
+    "fr:a-votre-service",
+    "fr:association-rituelle-de-la-grande-mosquee-de-lyon",
+    "fr:societe-francaise-de-controle-de-viande-halal"
   ],
   "accents": {
     "à": "a",
