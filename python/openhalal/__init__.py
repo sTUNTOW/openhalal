@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 __all__ = ["check", "normalize", "Reason", "Result", "RULES", "VERDICTS"]
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 VERDICTS = ("halal_certified", "no_forbidden", "doubtful", "haram", "unknown")
 

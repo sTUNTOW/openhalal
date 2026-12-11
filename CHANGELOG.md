@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - 14 more halal certifier labels from the Open Food Facts taxonomy (AVS, Grande Mosquée de Lyon, SFCVH, HFA, HFCE, IFANCA…), thanks to @trihatmojo (#13).
 

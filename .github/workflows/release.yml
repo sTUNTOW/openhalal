@@ -1,6 +1,6 @@
 name: release
-# Publishes both packages when a GitHub release is published.
-# PyPI: trusted publishing (no token). npm: provenance, token in the NPM_TOKEN secret.
+# Publishes both packages when a GitHub release is published, without any stored token:
+# PyPI and npm both use trusted publishing (OpenID Connect from this workflow).
 on:
   release:
     types: [published]
@@ -29,7 +29,11 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
       - run: python3 scripts/sync.py
-      - run: cd js && npm test && npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: publish unless this version is already on npm
+        run: |
+          cd js
+          npm test
+          V=$(node -p "require('./package.json').version")
+          if npm view "openhalal@$V" version >/dev/null 2>&1; then echo "openhalal@$V already published"; else npm publish --provenance --access public; fi
