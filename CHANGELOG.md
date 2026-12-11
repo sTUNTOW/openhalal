@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Somali words: *doofaar*, *doonfaar* and *khaansiir* (pig), *hilib* / *baruur* *doofaarka* (pork and lard), *jelatiin* / *jalatiin* (gelatin), *khamri* / *khamro* (wine, alcohol) and *aalkolo* (alcohol), with Somali explanations and tests (#27).
+- Somali words: *doofaar*, *doonfaar* and *khaansiir* (pig), *hilib* / *baruur* *doofaarka* (pork and lard), *jelatiin* / *jalatiin* (gelatin), *khamri* / *khamro* (wine, alcohol) and *aalkolo* (alcohol), with Somali explanations and tests, thanks to @flaviomartil (#37).
 - data/rules.schema.json and scripts/validate_rules.py: the rules file is validated against a JSON schema in CI, with clear error paths, thanks to @bugs0000 (#12).
 
 ## 0.3.2
