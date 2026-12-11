@@ -25,6 +25,14 @@ cd js && npm test                                             # JavaScript
 
 Both implementations must pass the same cases.
 
+Validate changes to the shared rule structure and regular expressions from the repository root:
+
+```bash
+pip install jsonschema
+python scripts/validate_rules.py
+python -m unittest scripts/test_validate_rules.py
+```
+
 ## Code changes
 
 - Python lives in `python/openhalal/`, JavaScript in `js/engine.js`. Keep them in step: a change to one needs the same change to the other.

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sTUNTOW/openhalal/blob/main/data/rules.schema.json",
+  "title": "OpenHalal rules",
+  "description": "The shared rule data consumed by the Python, JavaScript and web implementations.",
+  "type": "object",
+  "required": [
+    "version",
+    "about",
+    "levels",
+    "rules",
+    "rewrites",
+    "exceptions",
+    "flavourings",
+    "halal_labels",
+    "accents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "about": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "levels": {
+      "type": "object",
+      "required": ["haram", "doubtful"],
+      "additionalProperties": false,
+      "properties": {
+        "haram": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "doubtful": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "pattern", "explanation"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "level": {
+            "enum": ["haram", "doubtful"]
+          },
+          "pattern": {
+            "$ref": "#/$defs/regex"
+          },
+          "explanation": {
+            "$ref": "#/$defs/translations"
+          }
+        }
+      }
+    },
+    "rewrites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "pattern", "why"],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": ["keep"]
+          },
+          {
+            "required": ["replace"]
+          }
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "pattern": {
+            "$ref": "#/$defs/regex"
+          },
+          "why": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "keep": {
+            "$ref": "#/$defs/captureGroup"
+          },
+          "replace": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "pattern", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "pattern": {
+            "$ref": "#/$defs/regex"
+          },
+          "why": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "flavourings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "group"],
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {
+            "$ref": "#/$defs/regex"
+          },
+          "group": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/captureGroup"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/captureGroup"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "halal_labels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "accents": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "regex": {
+      "type": "string",
+      "minLength": 1,
+      "format": "regex"
+    },
+    "translations": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "captureGroup": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
