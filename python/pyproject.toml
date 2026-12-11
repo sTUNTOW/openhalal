@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openhalal"
-version = "0.1.0"
+version = "0.2.0"
 description = "Explainable halal screening of food ingredient lists in 8 languages. Never says halal without a certification."
 readme = "README.md"
 license = "MIT"

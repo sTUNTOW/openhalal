@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 __all__ = ["check", "normalize", "Reason", "Result", "RULES", "VERDICTS"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 VERDICTS = ("halal_certified", "no_forbidden", "doubtful", "haram", "unknown")
 
@@ -35,7 +35,9 @@ RULES = _load()
 _ACCENTS = RULES["accents"]
 _RULES = [(r["id"], r["level"], re.compile(r["pattern"], re.IGNORECASE), r["explanation"]) for r in RULES["rules"]]
 _EXCEPTIONS = [re.compile(e["pattern"], re.IGNORECASE) for e in RULES["exceptions"]]
+_REWRITES = [(re.compile(w["pattern"], re.IGNORECASE), w.get("keep"), w.get("replace")) for w in RULES.get("rewrites", [])]
 _FLAVOURS = [(re.compile(f["pattern"]), f["group"]) for f in RULES["flavourings"]]
+_MARKERS = [(re.compile(r"^arome_(?:alcool|viande)_(\w+)$"), r"\1 flavouring"), (re.compile(r"^levure_biere$"), "brewer's yeast")]
 _LABELS = set(RULES["halal_labels"])
 _GELATIN_WORD = re.compile("gelatin|jelatin|جيلاتين")
 
@@ -85,6 +87,11 @@ def _search(ingredients: str, additives: list[str]) -> list[Reason]:
     text = normalize(ingredients)
     for ex in _EXCEPTIONS:
         text = ex.sub(" ", text)
+    for rx, keep, replace in _REWRITES:
+        if keep:
+            text = rx.sub(lambda m, k=keep: f" {m.group(k)} ", text)
+        else:
+            text = rx.sub(lambda m, r=replace: r.format(next((g for g in m.groups() if g), "")), text)
     for pattern, group in _FLAVOURS:
         text = pattern.sub(lambda m, g=group: _flavour(m, g), text)
     codes = " ".join(a.replace("en:", "").replace("fr:", "") for a in additives)
@@ -94,7 +101,9 @@ def _search(ingredients: str, additives: list[str]) -> list[Reason]:
     seen = set()
     for rid, level, rx, expl in _RULES:
         for m in rx.finditer(target):
-            word = re.sub(r"^arome_alcool_(\w+)$", r"\1 flavouring", m.group(0).strip())
+            word = m.group(0).strip()
+            for mk, shown in _MARKERS:
+                word = mk.sub(shown, word)
             if (level, word) not in seen:
                 seen.add((level, word))
                 reasons.append(Reason(level, word, rid, expl))

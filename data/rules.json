@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "about": "Ingredient rules for halal screening. Patterns are matched against text that was lower-cased and stripped of accents (see normalize in each implementation). A rule never says a product is halal: only a certification label can.",
   "levels": {
     "haram": "Forbidden ingredient found.",
@@ -122,6 +122,15 @@
         "en": "Alcohol flavouring: may contain alcohol.",
         "fr": "Arôme d’alcool : peut contenir de l’alcool."
       }
+    },
+    {
+      "id": "meat-flavouring",
+      "level": "doubtful",
+      "pattern": "arome_viande_\\w+",
+      "explanation": {
+        "en": "Meat flavouring: usually made without meat, but it can contain some.",
+        "fr": "Arôme de viande : en général sans viande, mais il peut en contenir."
+      }
     }
   ],
   "exceptions": [
@@ -144,6 +153,61 @@
       "id": "plant-butter",
       "pattern": "\\b(coconut|kokos|cocoa|cacao|kakao|shea|peanut|nut|vegetable|plant|soy|soja) (butter|cream|milk|fat)\\b",
       "why": "Plant fats are not animal fat."
+    },
+    {
+      "id": "negation-statement",
+      "pattern": "(?:does not|do not|doesn't|don't|did not) contain[^.;:]{0,80}|\\bcontains? no\\b[^.;:]{0,60}|\\bfree (?:from|of)\\b[^.;:]{0,60}",
+      "why": "Statements such as \"our products do not contain pork or alcohol\"."
+    },
+    {
+      "id": "negation-word",
+      "pattern": "\\b(?:no|without|sans|ohne|zonder|geen|sin|senza)\\s+(?:added\\s+)?(?:pork|pig|lard|alcohol|alcool|alkohol|gelatine?|gelatina|porc|schwein\\w*|varken\\w*|animal fat|meat|viande|fleisch|carne)\\b|\\b(?:pork|pig|alcohol|alkohol|gelatine?|meat|lard)[- ](?:free|frei\\w*)\\b",
+      "why": "\"no pork\", \"sans viande\", \"alcohol-free\"…"
+    },
+    {
+      "id": "negation-tr",
+      "pattern": "\\b(?:domuz|alkol)\\w*(?: \\w+)? (?:icermez|icermemektedir|yoktur|bulunmaz|bulunmamaktadir)\\b",
+      "why": "Turkish \"contains no pork / alcohol\"."
+    },
+    {
+      "id": "meat-free",
+      "pattern": "ohne fleisch|fleischfrei\\w*|fleischlos\\w*|fleischalternative\\w*|fleischersatz\\w*|meat[- ]free|meatless|meat alternatives?|sans viande|vleesvervang\\w*",
+      "why": "Meat-free products and meat substitutes."
+    },
+    {
+      "id": "vegan-imitation",
+      "pattern": "\\b(?:vegan\\w*|vegetari\\w*|plant[- ]based)(?:[ -]+[^\\s,;.()]+){0,3}?[ -]+(?:salami|bacon|ham|chicken|beef|meat|wurst|schinken|jambon|poulet|viande|chorizo|nuggets?|sausages?|saucisses?|fleisch)\\b|\\b(?:bacon|ham|chicken|beef|salami)[- ](?:style|art)\\b",
+      "why": "Vegan or vegetarian imitations (\"vegetarian salami\", \"bacon-style\")."
+    },
+    {
+      "id": "eggs",
+      "pattern": "\\b(?:chicken|hen'?s?|hens) eggs?\\b|\\boeufs? de poules?\\b|huhnereier|huhner-eier|kippeneieren",
+      "why": "Chicken eggs are not meat."
+    },
+    {
+      "id": "plant-or-milk-fat",
+      "pattern": "\\b(?:graisses?|matieres? grasses?)(?: \\w+)? (?:vegetales?|de (?:palme|palmiste|coco|noix de coco|colza|tournesol|karite|cacao|soja|lait|beurre)|du lait|laitieres?|lactiques?|butyriques?)\\b",
+      "why": "Plant fats and milk fat are not animal fat of unknown origin."
+    },
+    {
+      "id": "plant-gelatin",
+      "pattern": "\\b(?:gelatine?|gelatina)s? (?:a base d'algues|vegetales?|from seaweed|vegan\\w*)|\\bvegan\\w* gelatine?|\\bgelatine?[- ]?(?:free|frei|fri)\\b|gelatinfri|gelatinefrei",
+      "why": "Plant \"gelatins\" and gelatin-free statements."
+    },
+    {
+      "id": "spirit-vinegar",
+      "pattern": "vinaigre d'alcool|vinagre de alcohol|(?:alcohol|spirit|distilled) vinegar",
+      "why": "Spirit vinegar: the alcohol has turned into acid."
+    },
+    {
+      "id": "chemical-alcohols",
+      "pattern": "\\b(?:polyvinyl|lauryl|benzyl|cetyl|cetearyl|stearyl|myristyl|behenyl|isopropyl|phenethyl)[ -]alcohols?\\b|\\balcools? (?:benzylique|cetylique|cetearylique|stearylique|polyvinylique|laurylique)\\b|\\balcool polyvinylique\\b",
+      "why": "Chemical alcohols (coatings, toothpaste…) are not alcoholic drinks."
+    },
+    {
+      "id": "yeast",
+      "pattern": "\\blevures? de biere\\b|\\blievito di birra\\b|\\bbrewer'?s yeast\\b|\\bbierhefe\\b|\\bbiergist\\b|\\blevadura de cerveza\\b|\\bbira mayasi\\b",
+      "why": "Brewer's yeast (in Italian and Spanish, plain baker's yeast) contains no alcohol."
     }
   ],
   "flavourings": [
@@ -204,5 +268,25 @@
     "œ": "oe",
     "æ": "ae",
     "’": "'"
-  }
+  },
+  "rewrites": [
+    {
+      "id": "non-pork-cut",
+      "keep": 1,
+      "pattern": "\\b(?:jambon|bacon|salami|chorizo|pepperoni|ham|lardons?|saucisson|mortadelle|mortadella|pastrami|schinken|speck|jamon|prosciutto)s? (?:de |d'|di |del |de la |van |vom |of )?(dinde|poulet|volaille|boeuf|veau|agneau|mouton|turkey|chicken|beef|veal|lamb|pavo|pollo|ternera|vacuno|pute|puten|truthahn|rind|rinder|huhn|hahnchen|gefluegel|hindi|tavuk|dana|sigir|kip|kalkoen|rund|rundvlees|tacchino|manzo)\\b",
+      "why": "\"jambon de dinde\", \"chorizo de pavo\": a pork-style product made from another meat. The meat stays (doubtful without certification); the pork word goes."
+    },
+    {
+      "id": "non-pork-cut-before",
+      "keep": 1,
+      "pattern": "\\b(dinde|poulet|volaille|boeuf|veau|agneau|mouton|turkey|chicken|beef|veal|lamb|pavo|pollo|ternera|vacuno|pute|puten|truthahn|rind|rinder|huhn|hahnchen|gefluegel|hindi|tavuk|dana|sigir|kip|kalkoen|rund|rundvlees|tacchino|manzo)[ -]?(?:(?:snack|smoked|cooked|sliced|fumee?|cuite?|geraucherter?)[ -]+)?(?:jambon|bacon|salami|chorizo|pepperoni|ham|lardons?|saucisson|mortadelle|mortadella|pastrami|schinken|speck|jamon|prosciutto)\\b",
+      "why": "\"turkey ham\", \"beef pepperoni\", \"rinderschinken\"."
+    },
+    {
+      "id": "meat-flavour",
+      "replace": " arome_viande_{0} ",
+      "pattern": "\\b(bacon|ham|chicken|beef|pork|meat|poulet|boeuf|viande|porc)[ -](?:flavou?r(?:ed|ing|ings)?|seasoning|aroma|taste)\\b|\\barome (?:de |d')?(bacon|jambon|poulet|boeuf|viande|porc)\\b",
+      "why": "Meat flavourings are usually made without meat, but can contain some."
+    }
+  ]
 }

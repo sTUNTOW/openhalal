@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.2.0
+
+Checked against about 220,000 real products from Open Food Facts (France, Belgium, Germany, the Netherlands, the UK, southern Europe, the Nordics, North America, Oceania, the Middle East and Asia).
+
+Fixed false alarms:
+
+- **Spirit vinegar** (*vinaigre d'alcool*, *vinagre de alcohol*, alcohol vinegar) was reported as alcohol. It is in about 2.5% of French products (mustard, mayonnaise, pickles).
+- **Turkey, chicken and beef charcuterie** (*jambon de dinde*, *bacon de dinde*, *chorizo de pavo*, turkey ham, beef pepperoni) was reported as pork. It is now "doubtful" (meat without certification) or "halal certified" when labelled.
+- Chemical alcohols (polyvinyl, benzyl, cetearyl alcohol) are no longer reported as alcoholic drinks.
+- Statements such as "contains no pork or alcohol", *ohne Fleisch*, *domuz yağı içermez* are no longer read as ingredients.
+- Coconut fat, palm fat and milk fat are no longer "fat of unknown origin".
+- Chicken eggs, seaweed "gelatin", gelatin-free and vegan imitations ("bacon-style") are no longer reported as meat or gelatin.
+- Brewer's yeast (*lievito di birra* is plain baker's yeast in Italian) is no longer reported as beer.
+- Meat flavourings ("bacon seasoning") are now doubtful instead of haram.
+
+Effect on the sample: products labelled vegetarian by Open Food Facts but flagged for meat or gelatin went from 370 to 135 (most of the rest are Open Food Facts labelling errors), halal-labelled products flagged haram from 46 to 15. On 40 randomly drawn products classified haram, all 40 were correct.
+
+22 new test cases come from real products. Shared test suite: 64 cases.
+
+## 0.1.0
+
+First release: rules in 8 languages, Python and JavaScript engines, web demo.

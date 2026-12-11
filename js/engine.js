@@ -12,6 +12,8 @@
     const ACCENTS = RULES.accents;
     const rules = RULES.rules.map((r) => ({ id: r.id, level: r.level, rx: new RegExp(r.pattern, 'gi'), explanation: r.explanation }));
     const exceptions = RULES.exceptions.map((e) => new RegExp(e.pattern, 'gi'));
+    const rewrites = (RULES.rewrites || []).map((w) => ({ rx: new RegExp(w.pattern, 'gi'), keep: w.keep, replace: w.replace }));
+    const MARKERS = [[/^arome_(?:alcool|viande)_(\w+)$/, '$1 flavouring'], [/^levure_biere$/, "brewer's yeast"]];
     const flavours = RULES.flavourings.map((f) => ({ rx: new RegExp(f.pattern, 'g'), groups: [].concat(f.group) }));
     const labels = new Set(RULES.halal_labels);
 
@@ -24,6 +26,13 @@
     function search(ingredients, additives) {
       let text = normalize(ingredients);
       for (const ex of exceptions) text = text.replace(ex, ' ');
+      for (const w of rewrites) {
+        text = text.replace(w.rx, (...m) => {
+          const groups = m.slice(1, -2);
+          if (w.keep) return ' ' + groups[w.keep - 1] + ' ';
+          return w.replace.replace('{0}', groups.find(Boolean) || '');
+        });
+      }
       for (const f of flavours) {
         text = text.replace(f.rx, (...m) => 'arome_alcool_' + (f.groups.map((g) => m[g]).find(Boolean) || ''));
       }
@@ -34,7 +43,8 @@
       const seen = new Set();
       for (const r of rules) {
         for (const m of target.matchAll(r.rx)) {
-          const found = m[0].trim().replace(/^arome_alcool_(\w+)$/, '$1 flavouring');
+          let found = m[0].trim();
+          for (const [mk, shown] of MARKERS) found = found.replace(mk, shown);
           const key = r.level + ':' + found;
           if (!seen.has(key)) {
             seen.add(key);

@@ -12,7 +12,7 @@ ICONS = {"halal_certified": "HALAL CERTIFIED", "no_forbidden": "NO FORBIDDEN ING
 
 def from_barcode(code: str) -> dict:
     url = f"https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=product_name,ingredients_text,labels_tags,additives_tags,ingredients_tags"
-    req = urllib.request.Request(url, headers={"User-Agent": "openhalal-cli/0.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "openhalal-cli/0.2"})
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.load(r)
     if data.get("status") != 1:
