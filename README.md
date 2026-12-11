@@ -97,7 +97,36 @@ What it cannot do: if the label only says "flavouring" or "E471", it says doubtf
 
 The project lives on its contributors: people who know a language, an additive, a certifier or a school of jurisprudence better than we do. Most contributions are **one line in `rules.json` plus one test case**, no code needed.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled **good first issue**.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled **good first issue**. New contributors are reviewed quickly and credited below.
+
+**Do you speak one of these languages?** Adding it is mostly a list of words plus three real labels:
+[Indonesian & Malay](https://github.com/sTUNTOW/openhalal/issues/1) ·
+[Urdu & Persian](https://github.com/sTUNTOW/openhalal/issues/2) ·
+[Portuguese](https://github.com/sTUNTOW/openhalal/issues/3) ·
+[Polish, Russian & Bosnian](https://github.com/sTUNTOW/openhalal/issues/4) ·
+[Bengali](https://github.com/sTUNTOW/openhalal/issues/14) ·
+[Swahili](https://github.com/sTUNTOW/openhalal/issues/15) ·
+[Albanian](https://github.com/sTUNTOW/openhalal/issues/16) ·
+[Hausa](https://github.com/sTUNTOW/openhalal/issues/17) ·
+[Azerbaijani, Uzbek & Kazakh](https://github.com/sTUNTOW/openhalal/issues/18) ·
+[Pashto](https://github.com/sTUNTOW/openhalal/issues/28) ·
+[Kurdish](https://github.com/sTUNTOW/openhalal/issues/29) ·
+[Swedish, Danish & Norwegian](https://github.com/sTUNTOW/openhalal/issues/30) ·
+[Chinese](https://github.com/sTUNTOW/openhalal/issues/31) ·
+[Japanese](https://github.com/sTUNTOW/openhalal/issues/35) ·
+[Korean](https://github.com/sTUNTOW/openhalal/issues/36)
+
+**Developer?** Bring the same rules and tests to another platform:
+[Kotlin / Java](https://github.com/sTUNTOW/openhalal/issues/22) ·
+[Swift](https://github.com/sTUNTOW/openhalal/issues/23) ·
+[Dart / Flutter](https://github.com/sTUNTOW/openhalal/issues/7) ·
+[Go](https://github.com/sTUNTOW/openhalal/issues/32) ·
+[PHP / WooCommerce](https://github.com/sTUNTOW/openhalal/issues/33) ·
+[HTTP API + Docker](https://github.com/sTUNTOW/openhalal/issues/21) ·
+[Browser extension](https://github.com/sTUNTOW/openhalal/issues/20) ·
+[Telegram bot](https://github.com/sTUNTOW/openhalal/issues/34)
+
+**No code at all?** [Report a product it gets wrong](https://github.com/sTUNTOW/openhalal/issues/new?template=wrong-verdict.yml): every real false alarm becomes a test case.
 
 ## Contributors
 
