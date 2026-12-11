@@ -9,6 +9,7 @@
     "about",
     "levels",
     "rules",
+    "rewrites",
     "exceptions",
     "flavourings",
     "halal_labels",
@@ -55,6 +56,39 @@
           },
           "explanation": {
             "$ref": "#/$defs/translations"
+          }
+        }
+      }
+    },
+    "rewrites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "pattern", "why"],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": ["keep"]
+          },
+          {
+            "required": ["replace"]
+          }
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "pattern": {
+            "$ref": "#/$defs/regex"
+          },
+          "why": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "keep": {
+            "$ref": "#/$defs/captureGroup"
+          },
+          "replace": {
+            "$ref": "#/$defs/nonEmptyString"
           }
         }
       }

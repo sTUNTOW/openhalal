@@ -18,7 +18,7 @@ except ModuleNotFoundError as error:  # pragma: no cover - exercised before this
 ROOT = Path(__file__).resolve().parents[1]
 RULES_PATH = ROOT / "data" / "rules.json"
 SCHEMA_PATH = ROOT / "data" / "rules.schema.json"
-PATTERN_COLLECTIONS = ("rules", "exceptions", "flavourings")
+PATTERN_COLLECTIONS = ("rules", "rewrites", "exceptions", "flavourings")
 
 
 def load_json(path: Path) -> Any:

@@ -44,6 +44,22 @@ class ValidateRulesTest(unittest.TestCase):
             errors,
         )
 
+    def test_invalid_rewrite_regular_expression_has_a_clear_path(self) -> None:
+        rules = copy.deepcopy(self.rules)
+        rules["rewrites"][0]["pattern"] = "(unclosed"
+
+        errors = validate_document(rules, self.schema)
+
+        self.assertTrue(
+            any(
+                error.startswith(
+                    "$.rewrites[0].pattern: invalid regular expression:"
+                )
+                for error in errors
+            ),
+            errors,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
