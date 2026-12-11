@@ -1,0 +1,34 @@
+name: Wrong verdict on a real product
+description: OpenHalal said haram, doubtful or fine, and it is wrong.
+labels: ["wrong verdict"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Real products are how the rules get better. Fixing it is often one line in `data/rules.json` plus one test case: you are welcome to open the pull request yourself.
+  - type: input
+    id: barcode
+    attributes:
+      label: Barcode (Open Food Facts) or product name
+      placeholder: "3103220009208"
+    validations:
+      required: true
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: Ingredient list as printed
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What OpenHalal said (verdict and the word it found)
+      placeholder: "haram: vinaigre d'alcool"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say, and why
+      description: A link to the manufacturer, a certifier or a published opinion helps.
+    validations:
+      required: true

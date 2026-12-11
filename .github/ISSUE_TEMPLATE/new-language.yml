@@ -1,0 +1,24 @@
+name: Add or improve a language
+description: Words for pork, alcohol, gelatin, meat… in a language you know well.
+labels: ["language", "good first issue"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Indonesian
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: Words, as they appear on food labels
+      description: Pork, lard, pork gelatin, alcohol, wine, beer, gelatin, rennet, meat… and false friends to avoid (like "porcini" in Italian).
+    validations:
+      required: true
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I'd like to open the pull request myself (see CONTRIBUTING.md)
