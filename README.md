@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/openhalal)](https://pypi.org/project/openhalal/) [![npm](https://img.shields.io/npm/v/openhalal)](https://www.npmjs.com/package/openhalal) [![tests](https://github.com/sTUNTOW/openhalal/actions/workflows/test.yml/badge.svg)](https://github.com/sTUNTOW/openhalal/actions/workflows/test.yml)
 
-**Explainable halal screening of food ingredient lists, in 8 languages.**
+**Explainable halal screening of food ingredient lists, in 9 languages.**
 
 Give it an ingredient list or a barcode. It finds pork, alcohol and doubtful additives, and says *why*, word by word.
 It never calls a product “halal” unless the product carries a halal certification.
@@ -34,7 +34,7 @@ OpenHalal is the opposite:
 | `halal_certified` | The product carries a halal certification label and nothing forbidden was found. |
 | `unknown` | No ingredient list. |
 
-- **Multilingual.** English, French, German, Dutch, Turkish, Spanish, Italian and Arabic. Wine vinegar, alcohol-free, sugar alcohols, cocoa butter, fish gelatin and porcini mushrooms are handled as the false alarms they are.
+- **Multilingual.** English, French, German, Dutch, Turkish, Spanish, Italian, Arabic and Somali. Wine vinegar, alcohol-free, sugar alcohols, cocoa butter, fish gelatin and porcini mushrooms are handled as the false alarms they are.
 - **Same answer everywhere.** Python and JavaScript read the same rules and pass the same [test cases](tests/cases.json).
 
 ## Install

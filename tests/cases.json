@@ -192,6 +192,37 @@
   "expect": "no_forbidden"
  },
  {
+  "name": "SO pork (hilib doofaar)",
+  "ingredients": "Hilib doofaar, cusbo, basbaas",
+  "expect": "haram"
+ },
+ {
+  "name": "SO pork fat (baruurta doofaarka)",
+  "ingredients": "Baruurta doofaarka, cusbo",
+  "expect": "haram"
+ },
+ {
+  "name": "SO wine (khamri)",
+  "ingredients": "Khamri, sonkor, casiir canab",
+  "expect": "haram"
+ },
+ {
+  "name": "SO gelatin (jelatiin)",
+  "ingredients": "Sonkor, jelatiin, dhadhan",
+  "expect": "doubtful"
+ },
+ {
+  "name": "SO pork gelatin counted once",
+  "ingredients": "Sonkor, jelatiin doofaar",
+  "expect": "haram",
+  "reasons": 1
+ },
+ {
+  "name": "SO alcohol of unstated origin is doubtful",
+  "ingredients": "Sonkor, aalkolo, dhadhan",
+  "expect": "doubtful"
+ },
+ {
   "name": "AR pork fat",
   "ingredients": "دهن خنزير، ملح",
   "expect": "haram"
