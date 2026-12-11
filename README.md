@@ -87,7 +87,7 @@ That is all. No AI, no network call, no tracking: a few kilobytes of rules you c
 
 ## Tested on real products
 
-Version 0.2 was checked against about 220,000 Open Food Facts products from Europe, North America, Oceania, the Middle East and Asia. The false alarms it showed (spirit vinegar, turkey ham, "contains no pork" statements, coconut fat…) were fixed, each with a test case taken from the real product. On 40 randomly drawn products classified haram, all 40 were correct. Details in the [changelog](CHANGELOG.md).
+Version 0.2 was checked against about 220,000 Open Food Facts products from Europe, North America, Oceania, the Middle East and Asia. The false alarms it showed (spirit vinegar, turkey ham, "contains no pork" statements, coconut fat…) were fixed, each with a test case taken from the real product. On 40 randomly drawn products classified haram, all 40 were correct. Details in the [changelog](CHANGELOG.md). The religious basis of every rule, with references and the points where scholars disagree, is in [SOURCES.md](SOURCES.md).
 
 What it cannot do: if the label only says "flavouring" or "E471", it says doubtful, never halal. Where scholars disagree (carmine, rennet, alcohol in flavourings) it says doubtful and explains why.
 

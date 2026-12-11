@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "about": "Ingredient rules for halal screening. Patterns are matched against text that was lower-cased and stripped of accents (see normalize in each implementation). A rule never says a product is halal: only a certification label can.",
   "levels": {
     "haram": "Forbidden ingredient found.",
@@ -11,8 +11,8 @@
       "level": "haram",
       "pattern": "gelatine (de )?porc|gelatine porcine|pork gelatine?|schweinegelatine|gelatine vom schwein|varkensgelatine|domuz jelatini|gelatina de cerdo|gelatina (di maiale|suina)",
       "explanation": {
-        "en": "Pork gelatin.",
-        "fr": "Gélatine de porc."
+        "en": "Pork gelatin: forbidden for the large majority of scholars and halal certifiers (a minority, e.g. the 1995 IOMS seminar, accepted it on the basis of chemical transformation).",
+        "fr": "Gélatine de porc : interdite pour la grande majorité des savants et des certificateurs halal (une minorité, comme le séminaire de l’IOMS en 1995, l’a acceptée au nom de la transformation chimique)."
       }
     },
     {
@@ -20,8 +20,8 @@
       "level": "haram",
       "pattern": "جيلاتين (ال)?خنزير",
       "explanation": {
-        "en": "Pork gelatin.",
-        "fr": "Gélatine de porc."
+        "en": "Pork gelatin: forbidden for the large majority of scholars and halal certifiers (a minority, e.g. the 1995 IOMS seminar, accepted it on the basis of chemical transformation).",
+        "fr": "Gélatine de porc : interdite pour la grande majorité des savants et des certificateurs halal (une minorité, comme le séminaire de l’IOMS en 1995, l’a acceptée au nom de la transformation chimique)."
       }
     },
     {
@@ -43,21 +43,39 @@
       }
     },
     {
-      "id": "alcohol",
+      "id": "alcoholic-drink",
       "level": "haram",
-      "pattern": "\\b(alcool|alcohol|alkohol|alkol|alcol|ethanol|vin|wine|wein|wijn|sarap|vino|biere|beer|bier|bira|cerveza|birra|rhum|rum|whisky|whiskey|vodka|cognac|armagnac|calvados|kirsch|liqueur|likor|likeur|licor|liquore|brandy|weinbrand|branntwein|jenever|porto|marsala|sherry|sake|champagne|sekt|cidre|hard cider|spiritueux|grand marnier|amaretto|eau-de-vie|raki)\\b",
+      "pattern": "\\b(vin|wine|wein|wijn|sarap|vino|biere|beer|bier|bira|cerveza|birra|rhum|rum|whisky|whiskey|vodka|cognac|armagnac|calvados|kirsch|liqueur|likor|likeur|licor|liquore|brandy|weinbrand|branntwein|jenever|porto|marsala|sherry|sake|champagne|sekt|cidre|hard cider|spiritueux|grand marnier|amaretto|eau-de-vie|raki)\\b",
       "explanation": {
-        "en": "Contains alcohol (an alcoholic drink used as an ingredient).",
-        "fr": "Contient de l’alcool (boisson alcoolisée utilisée comme ingrédient)."
+        "en": "Contains an alcoholic drink (wine, beer, spirits…) used as an ingredient: forbidden by consensus.",
+        "fr": "Contient une boisson alcoolisée (vin, bière, alcool fort…) utilisée comme ingrédient : interdit par consensus."
+      }
+    },
+    {
+      "id": "alcohol",
+      "level": "doubtful",
+      "pattern": "\\b(?:alcool|alcohol|alkohol|alkol|alcol|ethanol|ethyl alcohol|alcool ethylique)\\b",
+      "explanation": {
+        "en": "Contains alcohol (ethanol) of unstated origin. Alcohol from wine or dates is forbidden; for other ethanol in small, non-intoxicating amounts (as in flavourings), scholars differ (Hanafi school, MUI, MUIS allow it). Check the source.",
+        "fr": "Contient de l’alcool (éthanol) d’origine non précisée. L’alcool de vin ou de datte est interdit ; pour un autre éthanol en petite quantité non enivrante (comme dans les arômes), les avis divergent (école hanafite, MUI, MUIS l’autorisent). Vérifiez l’origine."
+      }
+    },
+    {
+      "id": "alcoholic-drink-ar",
+      "level": "haram",
+      "pattern": "نبيذ|خمر",
+      "explanation": {
+        "en": "Contains an alcoholic drink (wine, beer, spirits…) used as an ingredient: forbidden by consensus.",
+        "fr": "Contient une boisson alcoolisée (vin, bière, alcool fort…) utilisée comme ingrédient : interdit par consensus."
       }
     },
     {
       "id": "alcohol-ar",
-      "level": "haram",
-      "pattern": "كحول|نبيذ|خمر",
+      "level": "doubtful",
+      "pattern": "كحول",
       "explanation": {
-        "en": "Contains alcohol (an alcoholic drink used as an ingredient).",
-        "fr": "Contient de l’alcool (boisson alcoolisée utilisée comme ingrédient)."
+        "en": "Contains alcohol (ethanol) of unstated origin. Alcohol from wine or dates is forbidden; for other ethanol in small, non-intoxicating amounts (as in flavourings), scholars differ (Hanafi school, MUI, MUIS allow it). Check the source.",
+        "fr": "Contient de l’alcool (éthanol) d’origine non précisée. L’alcool de vin ou de datte est interdit ; pour un autre éthanol en petite quantité non enivrante (comme dans les arômes), les avis divergent (école hanafite, MUI, MUIS l’autorisent). Vérifiez l’origine."
       }
     },
     {

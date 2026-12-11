@@ -1,0 +1,25 @@
+# Sources and rulings behind the rules
+
+OpenHalal reports facts found on the label and classifies them the way most scholars and halal certifiers do. Where recognised scholars disagree, the verdict is **doubtful** and the explanation says so. This page lists the basis of each rule. It is not a fatwa: corrections from scholars and certifiers are very welcome (open an issue).
+
+| Rule | Verdict | Basis |
+|---|---|---|
+| `pork`, `pork-ar` | haram | Qur'an 2:173, 5:3, 6:145, 16:115. No disagreement. |
+| `pork-gelatin` | haram | Rejected by the large majority of scholars and certifiers. A minority accepted it on the basis of chemical transformation (*istihāla*): the 1995 IOMS seminar in Kuwait, reaffirmed in 1997, and later endorsed by the International Islamic Fiqh Academy; the 3rd Fiqh conference in Makkah ruled the opposite. Sources: [Qscience proceedings](https://www.qscience.com/doi/full/10.5339/qproc.2012.bioethics.5.4), [IIFA](https://iifa-aifi.org/en/33099.html). |
+| `alcoholic-drink` | haram | Wine, beer and spirits are *khamr*: Qur'an 5:90–91; "every intoxicant is khamr" (Muslim). No disagreement about using them as an ingredient. |
+| `alcohol` (ethanol of unstated origin) | doubtful | Alcohol from grapes or dates is forbidden. For other ethanol in small, non-intoxicating amounts (solvent in flavourings, fermentation), scholars differ: Abu Hanifa and Abu Yusuf allow it, as do [MUI (2018)](https://halalmui.org/en/understand-fatwa-mui-about-ethanol-levels-in-food-and-beverage-products/) and [MUIS](https://www.muis.gov.sg/officeofthemufti/Fatwa/English-Ethanol); others forbid any amount. |
+| `alcohol-flavouring` (rum or wine flavouring) | doubtful | The flavouring may be made with the drink or only taste like it. |
+| Wine vinegar, spirit vinegar (exceptions) | not flagged | Wine that turns into vinegar is permissible by consensus; the Prophet ﷺ said "what a good condiment vinegar is" (Muslim). For vinegar made **deliberately** from wine, the Hanafi school allows it (transformation), while Shafi'i, Hanbali and some Maliki scholars do not ([IslamQA 2283](https://islamqa.info/en/answers/2283), [SeekersGuidance](https://seekersguidance.org/answers/halal-and-haram/how-do-non-alcoholic-wine-and-wine-vinegar-differ/)). Open point: see issue "Per-school options". |
+| Brewer's yeast (exception) | not flagged | Yeast contains no alcohol. *Lievito di birra* is plain baker's yeast in Italian. |
+| `gelatin` (unstated origin) | doubtful | Often porcine in Europe; halal if from halal-slaughtered cattle or fish. |
+| `carmine` (E120) | doubtful | Scholars and authorities differ: MUI and Sharjah Municipality consider it halal ([Gulf News](https://gulfnews.com/uae/health/food-colouring-substance-e120-is-halal-municipality-says-1.1225834)), other certifiers reject insect-derived colours. Review: [Halalsphere 2025](https://journals.iium.edu.my/inst/index.php/hs/article/view/124). |
+| `rennet` | doubtful | Microbial and plant rennet: halal for all. Animal rennet from an animal not slaughtered Islamically: Abu Hanifa allows it, his students Abu Yusuf and Muhammad do not; most other schools do not ([Muftionline](https://muftionline.co.za/node/36843), [SeekersGuidance](https://seekersguidance.org/answers/hanafi-fiqh/is-rennet-in-cheese-halal-or-haram-to-consume/)). Porcine rennet: haram. |
+| `animal-origin-additive` (E471, E472, E422 by name, stearates, L-cysteine, shellac…) | doubtful | Can be made from plants, synthetically, or from animal fat; the label usually does not say ([Halal Foundation](https://halalfoundation.org/are-mono-diglycerides-halal/)). |
+| `animal-fat` | doubtful | Fat of unstated origin. Plant fats and milk fat are excluded. |
+| `meat` | doubtful | Without halal certification, the slaughter is not guaranteed. The meat of the People of the Book (Qur'an 5:5) is accepted by some scholars, but modern industrial slaughter and stunning are debated. |
+| `meat-flavouring` | doubtful | Usually made without meat, but it can contain meat extract. |
+| Halal label | halal certified | Only a certification label makes OpenHalal say halal, and only if nothing forbidden is on the list. |
+
+## Wanted: review by scholars and certifiers
+
+If you belong to a halal certification body, a fatwa council or are a qualified scholar, a review of this table is the most valuable contribution to the project. Open an issue or a pull request; differing positions will be documented, not erased.

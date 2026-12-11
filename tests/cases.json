@@ -116,9 +116,9 @@
   "expect": "no_forbidden"
  },
  {
-  "name": "DE alcohol",
+  "name": "DE alcohol of unstated origin is doubtful",
   "ingredients": "Zartbitterschokolade, Alkohol 2%, Zucker",
-  "expect": "haram"
+  "expect": "doubtful"
  },
  {
   "name": "DE alcohol-free beer is still beer",
@@ -345,5 +345,25 @@
   "name": "FR brewers yeast supplement",
   "ingredients": "Levure de bière (orge, blé), cellulose microcristalline",
   "expect": "no_forbidden"
+ },
+ {
+  "name": "FR flavouring with alcohol is doubtful",
+  "ingredients": "farine, beurre, arômes naturels (contient lait et alcool), oeufs",
+  "expect": "doubtful"
+ },
+ {
+  "name": "EN wine stays haram next to alcohol",
+  "ingredients": "beef, red wine, ethyl alcohol, salt",
+  "expect": "haram"
+ },
+ {
+  "name": "AR wine is haram",
+  "ingredients": "عنب، نبيذ أحمر",
+  "expect": "haram"
+ },
+ {
+  "name": "AR alcohol is doubtful",
+  "ingredients": "سكر، كحول، نكهة",
+  "expect": "doubtful"
  }
 ]

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- **Alcohol of unstated origin is now doubtful, not haram.** Wine, beer and spirits stay haram (khamr, no disagreement). Plain "alcohol" or "ethanol" on a label, often a solvent in flavourings, is a point where scholars differ (Hanafi school, MUI and MUIS allow small non-intoxicating amounts of non-khamr ethanol), so OpenHalal now says doubtful and explains why.
+- New [SOURCES.md](SOURCES.md): the basis of every rule, with references, and the points where scholars disagree.
+- Pork gelatin explanation now mentions the minority view.
+
 ## 0.2.0
 
 Checked against about 220,000 real products from Open Food Facts (France, Belgium, Germany, the Netherlands, the UK, southern Europe, the Nordics, North America, Oceania, the Middle East and Asia).
