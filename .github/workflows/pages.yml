@@ -8,6 +8,7 @@ permissions:
   id-token: write
 jobs:
   deploy:
+    concurrency: pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -15,6 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir _site && cp web/index.html _site/ && cp js/engine.js data/rules.json _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
       - id: d
         uses: actions/deploy-pages@v4
