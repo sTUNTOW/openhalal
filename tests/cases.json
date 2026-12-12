@@ -396,5 +396,40 @@
   "name": "AR alcohol is doubtful",
   "ingredients": "سكر، كحول، نكهة",
   "expect": "doubtful"
+ },
+ {
+  "name": "KR pork gelatin (ramen seasoning)",
+  "ingredients": "면(밀가루, 팜유, 정제소금), 스프(정제소금, 돼지고기 젤라틴, 설탕, 양파분말)",
+  "expect": "haram"
+ },
+ {
+  "name": "KR pork with particle attached",
+  "ingredients": "물엿, 돼지고기가 들어있음, 설탕",
+  "expect": "haram"
+ },
+ {
+  "name": "KR lard (돈지)",
+  "ingredients": "밀가루, 팜유, 돈지, 설탕, 식염",
+  "expect": "haram"
+ },
+ {
+  "name": "KR cooking wine (맛술)",
+  "ingredients": "양조간장, 맛술, 마늘, 생강",
+  "expect": "haram"
+ },
+ {
+  "name": "KR ethanol (주정) doubtful",
+  "ingredients": "정제수, 주정, 향료, 구연산",
+  "expect": "doubtful"
+ },
+ {
+  "name": "KR alcohol (알코올) doubtful",
+  "ingredients": "소스, 알코올, 설탕, 간장",
+  "expect": "doubtful"
+ },
+ {
+  "name": "KR wine vinegar is fine",
+  "ingredients": "물, 양조식초, 와인식초, 설탕",
+  "expect": "no_forbidden"
  }
 ]
