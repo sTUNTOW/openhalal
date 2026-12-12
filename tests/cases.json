@@ -1,400 +1,431 @@
 [
- {
-  "name": "FR real product: gummy sweets with gelatin",
-  "ingredients": "Sucre, sirop de glucose, gélatine, acidifiant : acide citrique, arôme, concentrés de fruits et de plantes : citron, carthame, sirop de sucre inverti.",
-  "additives": [
-   "en:e330",
-   "en:e428"
-  ],
-  "expect": "doubtful"
- },
- {
-  "name": "FR pork gelatin",
-  "ingredients": "sucre, gélatine de porc, arôme",
-  "expect": "haram",
-  "reasons": 1
- },
- {
-  "name": "FR porcine gelatin",
-  "ingredients": "Sucre, Gélatine porcine, acidifiant",
-  "expect": "haram"
- },
- {
-  "name": "FR ham",
-  "ingredients": "pâte, jambon cuit 20%, emmental",
-  "expect": "haram"
- },
- {
-  "name": "FR white wine",
-  "ingredients": "crème, vin blanc, sel",
-  "expect": "haram"
- },
- {
-  "name": "FR wine vinegar is fine",
-  "ingredients": "eau, vinaigre de vin, moutarde, sel",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR peanuts",
-  "ingredients": "cacahuètes grillées, sel",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR eggs",
-  "ingredients": "farine, oeufs frais, sucre",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR certified halal chicken",
-  "ingredients": "viande de poulet, sel",
-  "labels": [
-   "en:halal"
-  ],
-  "expect": "halal_certified"
- },
- {
-  "name": "FR uncertified chicken",
-  "ingredients": "viande de poulet 80%, sel",
-  "expect": "doubtful"
- },
- {
-  "name": "Halal label but lard in the list",
-  "ingredients": "saindoux, farine",
-  "labels": [
-   "en:halal"
-  ],
-  "expect": "haram"
- },
- {
-  "name": "FR halal beef gelatin",
-  "ingredients": "sucre, gélatine de bœuf halal",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR carmine",
-  "ingredients": "yaourt, colorant : carmin",
-  "expect": "doubtful"
- },
- {
-  "name": "FR E471",
-  "ingredients": "farine, émulsifiant : E471",
-  "expect": "doubtful"
- },
- {
-  "name": "Empty list",
-  "ingredients": "",
-  "expect": "unknown"
- },
- {
-  "name": "FR alcohol-free drink",
-  "ingredients": "boisson sans alcool, sucre",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR beer",
-  "ingredients": "malt, houblon, bière",
-  "expect": "haram"
- },
- {
-  "name": "FR rum flavouring",
-  "ingredients": "raisins, arôme naturel de rhum",
-  "expect": "doubtful"
- },
- {
-  "name": "DE pork gelatin",
-  "ingredients": "Zucker, Glukosesirup, Schweinegelatine, Säuerungsmittel",
-  "expect": "haram"
- },
- {
-  "name": "DE gelatin",
-  "ingredients": "Zucker, Glukosesirup, Gelatine, Aroma",
-  "expect": "doubtful"
- },
- {
-  "name": "DE wine vinegar is fine",
-  "ingredients": "Wasser, Weinessig, Senfsaat, Salz",
-  "expect": "no_forbidden"
- },
- {
-  "name": "DE alcohol of unstated origin is doubtful",
-  "ingredients": "Zartbitterschokolade, Alkohol 2%, Zucker",
-  "expect": "doubtful"
- },
- {
-  "name": "DE alcohol-free beer is still beer",
-  "ingredients": "alkoholfreies Bier",
-  "expect": "haram"
- },
- {
-  "name": "EN pork",
-  "ingredients": "Pork (85%), water, salt, spices",
-  "expect": "haram"
- },
- {
-  "name": "EN wine vinegar is fine",
-  "ingredients": "water, red wine vinegar, sugar, salt",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN chicken",
-  "ingredients": "chicken breast, salt",
-  "expect": "doubtful"
- },
- {
-  "name": "EN apple cider (US, non-alcoholic)",
-  "ingredients": "apple cider, cinnamon",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN sugar alcohol is fine",
-  "ingredients": "maltitol (sugar alcohol), cocoa butter",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN rum flavouring",
-  "ingredients": "raisins, rum flavouring",
-  "expect": "doubtful"
- },
- {
-  "name": "EN rum aroma",
-  "ingredients": "raisins, rum aroma",
-  "expect": "doubtful"
- },
- {
-  "name": "EN pork gelatin counted once",
-  "ingredients": "sugar, pork gelatin",
-  "expect": "haram",
-  "reasons": 1
- },
- {
-  "name": "NL pork",
-  "ingredients": "varkensvlees, zout, specerijen",
-  "expect": "haram"
- },
- {
-  "name": "TR pork",
-  "ingredients": "domuz eti, tuz",
-  "expect": "haram"
- },
- {
-  "name": "TR gelatin",
-  "ingredients": "şeker, glikoz şurubu, jelatin",
-  "expect": "doubtful"
- },
- {
-  "name": "ES pork",
-  "ingredients": "carne de cerdo, sal, pimentón",
-  "expect": "haram"
- },
- {
-  "name": "IT porcini mushrooms are fine",
-  "ingredients": "riso, funghi porcini, sale",
-  "expect": "no_forbidden"
- },
- {
-  "name": "SO pork (hilib doofaar)",
-  "ingredients": "Hilib doofaar, cusbo, basbaas",
-  "expect": "haram"
- },
- {
-  "name": "SO pork fat (baruurta doofaarka)",
-  "ingredients": "Baruurta doofaarka, cusbo",
-  "expect": "haram"
- },
- {
-  "name": "SO wine (khamri)",
-  "ingredients": "Khamri, sonkor, casiir canab",
-  "expect": "haram"
- },
- {
-  "name": "SO gelatin (jelatiin)",
-  "ingredients": "Sonkor, jelatiin, dhadhan",
-  "expect": "doubtful"
- },
- {
-  "name": "SO pork gelatin counted once",
-  "ingredients": "Sonkor, jelatiin doofaar",
-  "expect": "haram",
-  "reasons": 1
- },
- {
-  "name": "SO alcohol of unstated origin is doubtful",
-  "ingredients": "Sonkor, aalkolo, dhadhan",
-  "expect": "doubtful"
- },
- {
-  "name": "AR pork fat",
-  "ingredients": "دهن خنزير، ملح",
-  "expect": "haram"
- },
- {
-  "name": "AR pork gelatin counted once",
-  "ingredients": "سكر، جيلاتين خنزير",
-  "expect": "haram",
-  "reasons": 1
- },
- {
-  "name": "Open Food Facts tags: pork gelatin",
-  "ingredients": "Zucker, Speisegelatinezubereitung",
-  "tags": [
-   "en:sugar",
-   "en:pork-gelatin"
-  ],
-  "expect": "haram"
- },
- {
-  "name": "Open Food Facts tags only",
-  "ingredients": "",
-  "tags": [
-   "en:sugar",
-   "en:gelatin"
-  ],
-  "expect": "doubtful"
- },
- {
-  "name": "DE rum aroma",
-  "ingredients": "Rosinen, Zucker, Rum-Aroma",
-  "expect": "doubtful"
- },
- {
-  "name": "FR halal turkey ham (real product)",
-  "ingredients": "jambon de dinde cuit Halal 16% (viande rouge de dinde sans peau, eau, sel)",
-  "labels": [
-   "en:halal"
-  ],
-  "expect": "halal_certified"
- },
- {
-  "name": "FR turkey ham, not certified",
-  "ingredients": "Jambon de dinde cuit, eau, sel, dextrose",
-  "expect": "doubtful"
- },
- {
-  "name": "FR turkey bacon",
-  "ingredients": "Bacon de dinde goût fumé",
-  "expect": "doubtful"
- },
- {
-  "name": "ES turkey chorizo",
-  "ingredients": "Chorizo de pavo: carne de pavo 92%, sal, pimentón",
-  "expect": "doubtful"
- },
- {
-  "name": "DE turkey salami (real product)",
-  "ingredients": "Truthahn Snack Salami mit Rind",
-  "expect": "doubtful"
- },
- {
-  "name": "EN turkey ham",
-  "ingredients": "turkey ham, water, salt",
-  "expect": "doubtful"
- },
- {
-  "name": "FR spirit vinegar is fine (Tabasco)",
-  "ingredients": "Vinaigre d'alcool, piments rouges (19%), sel",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN chemical alcohol is not a drink",
-  "ingredients": "coating (polyvinyl alcohol, talc), benzyl alcohol",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN no pork statement",
-  "ingredients": "potatoes, sunflower oil, salt. Our products do not contain any alcohol or pork-based ingredients.",
-  "expect": "no_forbidden"
- },
- {
-  "name": "TR no pork fat statement",
-  "ingredients": "şeker, kakao yağı, domuz yağı içermez",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR coconut and palm fat are fine",
-  "ingredients": "Lait écrémé, sucre, graisse de coco, graisse de palme, pâte de cacao",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR milk fat is fine (butter)",
-  "ingredients": "Beurre (crème, matière grasse laitière, ferments lactiques), sel",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR plain fat stays doubtful",
-  "ingredients": "farine, graisse, sel",
-  "expect": "doubtful"
- },
- {
-  "name": "EN chicken eggs are not meat",
-  "ingredients": "Chicken eggs",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR seaweed gelatin",
-  "ingredients": "eau, konjac, carraghénane (gélatine à base d'algues)",
-  "expect": "no_forbidden"
- },
- {
-  "name": "SV gelatin-free statement",
-  "ingredients": "sugar, starch, carnauba wax, vegan, gelatine free",
-  "expect": "no_forbidden"
- },
- {
-  "name": "DE meat-free cold cuts",
-  "ingredients": "Vegetarischer Aufschnitt ohne Fleisch auf Basis von Milch- und Pflanzeneiweiss",
-  "expect": "no_forbidden"
- },
- {
-  "name": "DE vegan bacon-style cubes",
-  "ingredients": "Kartoffeln, vegane Würfel nach Bacon-Art auf Sojabasis",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN bacon seasoning is doubtful, not haram",
-  "ingredients": "potatoes, sunflower oil, bacon seasoning (rice flour, yeast extract, salt)",
-  "expect": "doubtful"
- },
- {
-  "name": "IT lievito di birra is plain yeast",
-  "ingredients": "farina, semi di sesamo, sale marino, lievito di birra",
-  "expect": "no_forbidden"
- },
- {
-  "name": "EN real ham sandwich stays haram",
-  "ingredients": "bread, HAM (32%) [PORK, WATER, SALT], cheese",
-  "expect": "haram"
- },
- {
-  "name": "EN pork meatballs stay haram even with a halal label",
-  "ingredients": "Lean Pork, Pork Fat, Chicken Meat, Water",
-  "labels": [
-   "en:halal"
-  ],
-  "expect": "haram"
- },
- {
-  "name": "FR brewers yeast supplement",
-  "ingredients": "Levure de bière (orge, blé), cellulose microcristalline",
-  "expect": "no_forbidden"
- },
- {
-  "name": "FR flavouring with alcohol is doubtful",
-  "ingredients": "farine, beurre, arômes naturels (contient lait et alcool), oeufs",
-  "expect": "doubtful"
- },
- {
-  "name": "EN wine stays haram next to alcohol",
-  "ingredients": "beef, red wine, ethyl alcohol, salt",
-  "expect": "haram"
- },
- {
-  "name": "AR wine is haram",
-  "ingredients": "عنب، نبيذ أحمر",
-  "expect": "haram"
- },
- {
-  "name": "AR alcohol is doubtful",
-  "ingredients": "سكر، كحول، نكهة",
-  "expect": "doubtful"
- }
+  {
+    "name": "FR real product: gummy sweets with gelatin",
+    "ingredients": "Sucre, sirop de glucose, gélatine, acidifiant : acide citrique, arôme, concentrés de fruits et de plantes : citron, carthame, sirop de sucre inverti.",
+    "additives": [
+      "en:e330",
+      "en:e428"
+    ],
+    "expect": "doubtful"
+  },
+  {
+    "name": "FR pork gelatin",
+    "ingredients": "sucre, gélatine de porc, arôme",
+    "expect": "haram",
+    "reasons": 1
+  },
+  {
+    "name": "FR porcine gelatin",
+    "ingredients": "Sucre, Gélatine porcine, acidifiant",
+    "expect": "haram"
+  },
+  {
+    "name": "FR ham",
+    "ingredients": "pâte, jambon cuit 20%, emmental",
+    "expect": "haram"
+  },
+  {
+    "name": "FR white wine",
+    "ingredients": "crème, vin blanc, sel",
+    "expect": "haram"
+  },
+  {
+    "name": "FR wine vinegar is fine",
+    "ingredients": "eau, vinaigre de vin, moutarde, sel",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR peanuts",
+    "ingredients": "cacahuètes grillées, sel",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR eggs",
+    "ingredients": "farine, oeufs frais, sucre",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR certified halal chicken",
+    "ingredients": "viande de poulet, sel",
+    "labels": [
+      "en:halal"
+    ],
+    "expect": "halal_certified"
+  },
+  {
+    "name": "FR uncertified chicken",
+    "ingredients": "viande de poulet 80%, sel",
+    "expect": "doubtful"
+  },
+  {
+    "name": "Halal label but lard in the list",
+    "ingredients": "saindoux, farine",
+    "labels": [
+      "en:halal"
+    ],
+    "expect": "haram"
+  },
+  {
+    "name": "FR halal beef gelatin",
+    "ingredients": "sucre, gélatine de bœuf halal",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR carmine",
+    "ingredients": "yaourt, colorant : carmin",
+    "expect": "doubtful"
+  },
+  {
+    "name": "FR E471",
+    "ingredients": "farine, émulsifiant : E471",
+    "expect": "doubtful"
+  },
+  {
+    "name": "Empty list",
+    "ingredients": "",
+    "expect": "unknown"
+  },
+  {
+    "name": "FR alcohol-free drink",
+    "ingredients": "boisson sans alcool, sucre",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR beer",
+    "ingredients": "malt, houblon, bière",
+    "expect": "haram"
+  },
+  {
+    "name": "FR rum flavouring",
+    "ingredients": "raisins, arôme naturel de rhum",
+    "expect": "doubtful"
+  },
+  {
+    "name": "DE pork gelatin",
+    "ingredients": "Zucker, Glukosesirup, Schweinegelatine, Säuerungsmittel",
+    "expect": "haram"
+  },
+  {
+    "name": "DE gelatin",
+    "ingredients": "Zucker, Glukosesirup, Gelatine, Aroma",
+    "expect": "doubtful"
+  },
+  {
+    "name": "DE wine vinegar is fine",
+    "ingredients": "Wasser, Weinessig, Senfsaat, Salz",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "DE alcohol of unstated origin is doubtful",
+    "ingredients": "Zartbitterschokolade, Alkohol 2%, Zucker",
+    "expect": "doubtful"
+  },
+  {
+    "name": "DE alcohol-free beer is still beer",
+    "ingredients": "alkoholfreies Bier",
+    "expect": "haram"
+  },
+  {
+    "name": "EN pork",
+    "ingredients": "Pork (85%), water, salt, spices",
+    "expect": "haram"
+  },
+  {
+    "name": "EN wine vinegar is fine",
+    "ingredients": "water, red wine vinegar, sugar, salt",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN chicken",
+    "ingredients": "chicken breast, salt",
+    "expect": "doubtful"
+  },
+  {
+    "name": "EN apple cider (US, non-alcoholic)",
+    "ingredients": "apple cider, cinnamon",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN sugar alcohol is fine",
+    "ingredients": "maltitol (sugar alcohol), cocoa butter",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN rum flavouring",
+    "ingredients": "raisins, rum flavouring",
+    "expect": "doubtful"
+  },
+  {
+    "name": "EN rum aroma",
+    "ingredients": "raisins, rum aroma",
+    "expect": "doubtful"
+  },
+  {
+    "name": "EN pork gelatin counted once",
+    "ingredients": "sugar, pork gelatin",
+    "expect": "haram",
+    "reasons": 1
+  },
+  {
+    "name": "NL pork",
+    "ingredients": "varkensvlees, zout, specerijen",
+    "expect": "haram"
+  },
+  {
+    "name": "TR pork",
+    "ingredients": "domuz eti, tuz",
+    "expect": "haram"
+  },
+  {
+    "name": "TR gelatin",
+    "ingredients": "şeker, glikoz şurubu, jelatin",
+    "expect": "doubtful"
+  },
+  {
+    "name": "ES pork",
+    "ingredients": "carne de cerdo, sal, pimentón",
+    "expect": "haram"
+  },
+  {
+    "name": "IT porcini mushrooms are fine",
+    "ingredients": "riso, funghi porcini, sale",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "SO pork (hilib doofaar)",
+    "ingredients": "Hilib doofaar, cusbo, basbaas",
+    "expect": "haram"
+  },
+  {
+    "name": "SO pork fat (baruurta doofaarka)",
+    "ingredients": "Baruurta doofaarka, cusbo",
+    "expect": "haram"
+  },
+  {
+    "name": "SO wine (khamri)",
+    "ingredients": "Khamri, sonkor, casiir canab",
+    "expect": "haram"
+  },
+  {
+    "name": "SO gelatin (jelatiin)",
+    "ingredients": "Sonkor, jelatiin, dhadhan",
+    "expect": "doubtful"
+  },
+  {
+    "name": "SO pork gelatin counted once",
+    "ingredients": "Sonkor, jelatiin doofaar",
+    "expect": "haram",
+    "reasons": 1
+  },
+  {
+    "name": "SO alcohol of unstated origin is doubtful",
+    "ingredients": "Sonkor, aalkolo, dhadhan",
+    "expect": "doubtful"
+  },
+  {
+    "name": "AR pork fat",
+    "ingredients": "دهن خنزير، ملح",
+    "expect": "haram"
+  },
+  {
+    "name": "AR pork gelatin counted once",
+    "ingredients": "سكر، جيلاتين خنزير",
+    "expect": "haram",
+    "reasons": 1
+  },
+  {
+    "name": "Open Food Facts tags: pork gelatin",
+    "ingredients": "Zucker, Speisegelatinezubereitung",
+    "tags": [
+      "en:sugar",
+      "en:pork-gelatin"
+    ],
+    "expect": "haram"
+  },
+  {
+    "name": "Open Food Facts tags only",
+    "ingredients": "",
+    "tags": [
+      "en:sugar",
+      "en:gelatin"
+    ],
+    "expect": "doubtful"
+  },
+  {
+    "name": "DE rum aroma",
+    "ingredients": "Rosinen, Zucker, Rum-Aroma",
+    "expect": "doubtful"
+  },
+  {
+    "name": "FR halal turkey ham (real product)",
+    "ingredients": "jambon de dinde cuit Halal 16% (viande rouge de dinde sans peau, eau, sel)",
+    "labels": [
+      "en:halal"
+    ],
+    "expect": "halal_certified"
+  },
+  {
+    "name": "FR turkey ham, not certified",
+    "ingredients": "Jambon de dinde cuit, eau, sel, dextrose",
+    "expect": "doubtful"
+  },
+  {
+    "name": "FR turkey bacon",
+    "ingredients": "Bacon de dinde goût fumé",
+    "expect": "doubtful"
+  },
+  {
+    "name": "ES turkey chorizo",
+    "ingredients": "Chorizo de pavo: carne de pavo 92%, sal, pimentón",
+    "expect": "doubtful"
+  },
+  {
+    "name": "DE turkey salami (real product)",
+    "ingredients": "Truthahn Snack Salami mit Rind",
+    "expect": "doubtful"
+  },
+  {
+    "name": "EN turkey ham",
+    "ingredients": "turkey ham, water, salt",
+    "expect": "doubtful"
+  },
+  {
+    "name": "FR spirit vinegar is fine (Tabasco)",
+    "ingredients": "Vinaigre d'alcool, piments rouges (19%), sel",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN chemical alcohol is not a drink",
+    "ingredients": "coating (polyvinyl alcohol, talc), benzyl alcohol",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN no pork statement",
+    "ingredients": "potatoes, sunflower oil, salt. Our products do not contain any alcohol or pork-based ingredients.",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "TR no pork fat statement",
+    "ingredients": "şeker, kakao yağı, domuz yağı içermez",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR coconut and palm fat are fine",
+    "ingredients": "Lait écrémé, sucre, graisse de coco, graisse de palme, pâte de cacao",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR milk fat is fine (butter)",
+    "ingredients": "Beurre (crème, matière grasse laitière, ferments lactiques), sel",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR plain fat stays doubtful",
+    "ingredients": "farine, graisse, sel",
+    "expect": "doubtful"
+  },
+  {
+    "name": "EN chicken eggs are not meat",
+    "ingredients": "Chicken eggs",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR seaweed gelatin",
+    "ingredients": "eau, konjac, carraghénane (gélatine à base d'algues)",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "SV gelatin-free statement",
+    "ingredients": "sugar, starch, carnauba wax, vegan, gelatine free",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "DE meat-free cold cuts",
+    "ingredients": "Vegetarischer Aufschnitt ohne Fleisch auf Basis von Milch- und Pflanzeneiweiss",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "DE vegan bacon-style cubes",
+    "ingredients": "Kartoffeln, vegane Würfel nach Bacon-Art auf Sojabasis",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN bacon seasoning is doubtful, not haram",
+    "ingredients": "potatoes, sunflower oil, bacon seasoning (rice flour, yeast extract, salt)",
+    "expect": "doubtful"
+  },
+  {
+    "name": "IT lievito di birra is plain yeast",
+    "ingredients": "farina, semi di sesamo, sale marino, lievito di birra",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "EN real ham sandwich stays haram",
+    "ingredients": "bread, HAM (32%) [PORK, WATER, SALT], cheese",
+    "expect": "haram"
+  },
+  {
+    "name": "EN pork meatballs stay haram even with a halal label",
+    "ingredients": "Lean Pork, Pork Fat, Chicken Meat, Water",
+    "labels": [
+      "en:halal"
+    ],
+    "expect": "haram"
+  },
+  {
+    "name": "FR brewers yeast supplement",
+    "ingredients": "Levure de bière (orge, blé), cellulose microcristalline",
+    "expect": "no_forbidden"
+  },
+  {
+    "name": "FR flavouring with alcohol is doubtful",
+    "ingredients": "farine, beurre, arômes naturels (contient lait et alcool), oeufs",
+    "expect": "doubtful"
+  },
+  {
+    "name": "EN wine stays haram next to alcohol",
+    "ingredients": "beef, red wine, ethyl alcohol, salt",
+    "expect": "haram"
+  },
+  {
+    "name": "AR wine is haram",
+    "ingredients": "عنب، نبيذ أحمر",
+    "expect": "haram"
+  },
+  {
+    "name": "AR alcohol is doubtful",
+    "ingredients": "سكر، كحول، نكهة",
+    "expect": "doubtful"
+  },
+  {
+    "name": "PS pork (د خوګ غوښه)",
+    "ingredients": "د خوګ غوښه، مالګه، اوړه",
+    "expect": "haram"
+  },
+  {
+    "name": "PS pork fat (د خوګ غوړ)",
+    "ingredients": "د خوګ غوړ، اوړه",
+    "expect": "haram"
+  },
+  {
+    "name": "PS wine (شراب)",
+    "ingredients": "شراب، اوبه، شکر",
+    "expect": "haram"
+  },
+  {
+    "name": "PS alcohol of unstated origin is doubtful (الکول)",
+    "ingredients": "شکر، الکول، خوښبوون",
+    "expect": "doubtful"
+  },
+  {
+    "name": "PS gelatin (جیالتین)",
+    "ingredients": "شکر، جیالتین، خوښبوون",
+    "expect": "doubtful"
+  },
+  {
+    "name": "PS pork gelatin counted once (د خوګ جیلاتین)",
+    "ingredients": "شکر، د خوګ جیلاتین",
+    "expect": "haram",
+    "reasons": 1
+  }
 ]
