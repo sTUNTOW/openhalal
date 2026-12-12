@@ -416,5 +416,25 @@
   "name": "PS without pork (oblique)",
   "ingredients": "اجزاوې: اوړه، مالګه. له خوګه پرته",
   "expect": "no_forbidden"
+ } ,
+ {
+  "name": "PS wine",
+  "ingredients": "اجزاوې: شراب",
+  "expect": "haram"
+ },
+ {
+  "name": "PS alcohol",
+  "ingredients": "اجزاوې: اوړه، الکول",
+  "expect": "doubtful"
+ },
+ {
+  "name": "PS alcohol-free",
+  "ingredients": "بې الکوله څښاک",
+  "expect": "no_forbidden"
+ },
+ {
+  "name": "PS contains no alcohol",
+  "ingredients": "په دې محصول کې الکول نشته",
+  "expect": "no_forbidden"
  }
 ]
