@@ -34,12 +34,19 @@
   footer { margin-top:40px; font-size:14px; color:var(--muted); }
   footer a { color:var(--ink); }
   select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .top a.btn { font-size:14px; font-weight:600; color:var(--ink); border:1px solid var(--ink); border-radius:6px; padding:6px 12px; text-decoration:none; white-space:nowrap; }
+  .help { margin-top:34px; padding:18px 20px; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+  .help h2 { font-size:18px; margin:0 0 8px; }
+  .help ul { margin:0; padding-left:20px; }
+  .help li { margin:4px 0; }
+  .help a { color:var(--ink); }
 </style>
 </head>
 <body>
 <main>
-  <h1>OpenHalal</h1>
-  <p class="lead">Paste an ingredient list, in English, French, German, Dutch, Turkish, Spanish, Italian or Arabic. It finds pork, alcohol and doubtful additives, and tells you why. It never says “halal” unless the product is certified.</p>
+  <div class="top"><h1>OpenHalal</h1><a class="btn" href="#contribute">Contribute</a></div>
+  <p class="lead">Paste an ingredient list, in English, French, German, Dutch, Turkish, Spanish, Italian, Arabic or Somali. It finds pork, alcohol and doubtful additives, and tells you why. It never says “halal” unless the product is certified.</p>
 
   <label for="ing">Ingredient list</label>
   <textarea id="ing" placeholder="sugar, glucose syrup, gelatin, citric acid, flavouring"></textarea>
@@ -58,6 +65,16 @@
   <p class="examples">Explanations in <select id="lang"><option value="en">English</option><option value="fr">Français</option></select></p>
 
   <section id="out" aria-live="polite"></section>
+
+  <section class="help" id="contribute">
+    <h2>Help make it better (open source, beginner-friendly)</h2>
+    <ul>
+      <li><b>Is your language missing?</b> Adding it is mostly a list of words plus a few real labels: <a href="https://github.com/sTUNTOW/openhalal#contribute">pick your language</a> (Indonesian, Urdu, Bengali, Portuguese, Japanese, Korean, Swahili…).</li>
+      <li><b>Got a wrong verdict?</b> <a href="https://github.com/sTUNTOW/openhalal/issues/new?template=wrong-verdict.yml">Report the product</a>: every real false alarm becomes a test case.</li>
+      <li><b>Developer?</b> Port the same rules and tests to <a href="https://github.com/sTUNTOW/openhalal/issues/22">Kotlin</a>, <a href="https://github.com/sTUNTOW/openhalal/issues/23">Swift</a>, <a href="https://github.com/sTUNTOW/openhalal/issues/32">Go</a> or <a href="https://github.com/sTUNTOW/openhalal/issues/33">PHP</a>, or build the <a href="https://github.com/sTUNTOW/openhalal/issues/34">Telegram bot</a>.</li>
+    </ul>
+    <p class="sub" style="margin:10px 0 0">New contributors are reviewed the same day and credited in the README.</p>
+  </section>
 
   <footer>
     Open source, MIT licence. Rules and tests: <a href="https://github.com/sTUNTOW/openhalal">github.com/sTUNTOW/openhalal</a>.
