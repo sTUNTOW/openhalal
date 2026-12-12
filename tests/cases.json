@@ -446,5 +446,25 @@
   "name": "JA plant gelatin is fine",
   "ingredients": "植物性ゼラチン、砂糖",
   "expect": "no_forbidden"
+ },
+ {
+  "name": "PS pork meat",
+  "ingredients": "اجزاوې: اوړه، د خوګ غوښه، مالګه",
+  "expect": "haram"
+ },
+ {
+  "name": "PS khinzir label",
+  "ingredients": "اجزاوې: اوړه، خنزیر، مالګه",
+  "expect": "haram"
+ },
+ {
+  "name": "PS contains no pork",
+  "ingredients": "په دې محصول کې د خوګ غوښه نشته",
+  "expect": "no_forbidden"
+ },
+ {
+  "name": "PS without pork (oblique)",
+  "ingredients": "اجزاوې: اوړه، مالګه. له خوګه پرته",
+  "expect": "no_forbidden"
  }
 ]

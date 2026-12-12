@@ -58,6 +58,17 @@
       }
     },
     {
+      "id": "pork-ps",
+      "level": "haram",
+      "pattern": "خوګ|خنزیر|خنځیر",
+      "explanation": {
+        "en": "Pork meat or fat.",
+        "fr": "Viande ou graisse de porc.",
+        "so": "Hilib ama baruur doofaar.",
+        "ps": "د خوګ غوښه یا وازګه."
+      }
+    },
+    {
       "id": "alcoholic-drink",
       "level": "haram",
       "pattern": "\\b(vin|wine|wein|wijn|sarap|vino|biere|beer|bier|bira|cerveza|birra|rhum|rum|whisky|whiskey|vodka|cognac|armagnac|calvados|kirsch|liqueur|likor|likeur|licor|liquore|brandy|weinbrand|branntwein|jenever|porto|marsala|sherry|sake|champagne|sekt|cidre|hard cider|spiritueux|grand marnier|amaretto|eau-de-vie|raki|khamr[io]\\w*)\\b",
@@ -231,6 +242,11 @@
       "id": "negation-ja",
       "pattern": "(?:豚肉|豚脂|豚皮|ポーク|ラード|ゼラチン|アルコール|洋酒|みりん|料理酒)(?:不使用|不含|フリー|なし)",
       "why": "Japanese \"contains no pork / alcohol\": 不使用 means \"not used\", 不含 \"not contained\", フリー \"free\"."
+    },
+    {
+      "id": "negation-ps",
+      "pattern": "(?:خوګه?|خنزیره?|خنځیره?)(?:\\s+\\S+){0,3}\\s+(?:نه لري|نشته|پرته)",
+      "why": "Pashto \"contains no pork\" (negation follows the noun phrase, as in Turkish)."
     },
     {
       "id": "meat-free",
