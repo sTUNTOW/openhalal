@@ -7,6 +7,10 @@
 Give it an ingredient list or a barcode. It finds pork, alcohol and doubtful additives, and says *why*, word by word.
 It never calls a product “halal” unless the product carries a halal certification.
 
+[![OpenHalal demo: a French ingredient list with pork gelatin is flagged haram, and the rum flavouring doubtful, each with its reason](docs/demo.png)](https://stuntow.github.io/openhalal/)
+
+**[Try the live demo](https://stuntow.github.io/openhalal/)**: no signup, paste any ingredient list or barcode.
+
 ```text
 $ openhalal "Zucker, Glukosesirup, Schweinegelatine, Rum-Aroma"
 HARAM
