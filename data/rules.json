@@ -359,7 +359,7 @@
     {
       "id": "alcoholic-drink-bn",
       "level": "haram",
-      "pattern": "মদ",
+      "pattern": "(?<![ঀ-৿])মদ(?:্য)?(?:ের)?(?![ঀ-৿])",
       "explanation": {
         "en": "Contains an intoxicating alcoholic drink: forbidden by consensus.",
         "bn": "মদ বা নেশাজাতীয় পানীয়: খাদ্য উপাদান হিসেবে হারাম।"

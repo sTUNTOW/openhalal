@@ -6683,5 +6683,27 @@
  "name": "BN plain sugar, salt and water stay clean",
  "ingredients": "চিনি, লবণ, পানি",
  "expect": "no_forbidden"
+},
+{
+ "name": "BN importer line is not alcohol (আমদানিকারক)",
+ "ingredients": "চিনি, কোকো, আমদানিকারক: ABC লিমিটেড",
+ "expect": "no_forbidden"
+},
+{
+ "name": "BN imported cocoa is not alcohol (আমদানি)",
+ "ingredients": "আমদানি করা কোকো, চিনি",
+ "expect": "no_forbidden"
+},
+{
+ "name": "BN wine sauce (মদের)",
+ "ingredients": "মদের সস, লবণ",
+ "rules": ["alcoholic-drink-bn"],
+ "expect": "haram"
+},
+{
+ "name": "BN liquor (মদ্য)",
+ "ingredients": "চিনি, মদ্য",
+ "rules": ["alcoholic-drink-bn"],
+ "expect": "haram"
 }
 ]
