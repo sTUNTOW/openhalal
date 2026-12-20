@@ -7199,6 +7199,162 @@
  "expect": "haram"
 },
 {
+ "name": "HI bacon",
+ "ingredients": "आटा, बेकन, नमक",
+ "found": [
+  "बेकन"
+ ],
+ "rules": [
+  "pork-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI lard",
+ "ingredients": "मैदा, लार्ड, नमक",
+ "found": [
+  "लार्ड"
+ ],
+ "rules": [
+  "pork-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI ham",
+ "ingredients": "हैम, ब्रेड",
+ "found": [
+  "हैम"
+ ],
+ "rules": [
+  "pork-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI ham does not fire inside hamburger",
+ "ingredients": "हैमबर्गर, नमक",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI wine",
+ "ingredients": "अंगूर, वाइन, चीनी",
+ "found": [
+  "वाइन"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI rum",
+ "ingredients": "चीनी, रम, किशमिश",
+ "found": [
+  "रम"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI beer",
+ "ingredients": "बीयर, नमक",
+ "found": [
+  "बीयर"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI beer (biyar spelling)",
+ "ingredients": "बियर, नमक",
+ "found": [
+  "बियर"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI garam masala is not rum",
+ "ingredients": "गरम मसाला, नमक",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI naram is not rum",
+ "ingredients": "नरम आटा, चीनी",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI ramzan is not rum",
+ "ingredients": "रमज़ान खजूर",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI wine vinegar is vinegar",
+ "ingredients": "वाइन सिरका, पानी",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI wine and vinegar listed separately",
+ "ingredients": "वाइन, सिरका",
+ "found": [
+  "वाइन"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI rum before a danda",
+ "ingredients": "चीनी, रम।",
+ "found": [
+  "रम"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI wine before a danda",
+ "ingredients": "चीनी, वाइन।",
+ "found": [
+  "वाइन"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI bacon before a danda",
+ "ingredients": "नमक, बेकन।",
+ "found": [
+  "बेकन"
+ ],
+ "rules": [
+  "pork-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI garam masala before a danda is not rum",
+ "ingredients": "नमक, गरम मसाला।",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI wine vinegar before a danda is vinegar",
+ "ingredients": "पानी, वाइन सिरका।",
+ "expect": "no_forbidden"
+},
+{
  "name": "HI ethanol of unstated origin",
  "ingredients": "पानी, अल्कोहल, स्वाद",
  "found": [
@@ -7219,6 +7375,101 @@
   "animal-fat-hi"
  ],
  "expect": "doubtful"
+},
+{
+ "name": "HI negation: alcohol-free flavouring (रहित)",
+ "ingredients": "चीनी, पानी, अल्कोहल रहित फ्लेवर",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation: alcohol-free drink (मुक्त)",
+ "ingredients": "शराब मुक्त पेय",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation: hyphenated शराब-मुक्त",
+ "ingredients": "शराब-मुक्त पेय",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation: free of alcohol (से मुक्त)",
+ "ingredients": "चीनी, अल्कोहल से मुक्त",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation: alcohol and pork free (और)",
+ "ingredients": "शराब और सूअर रहित",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation: free of pork meat (से मुक्त)",
+ "ingredients": "सूअर के मांस से मुक्त",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation: gelatin-free",
+ "ingredients": "जिलेटिन रहित कैंडी",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation before a danda",
+ "ingredients": "चीनी, शराब मुक्त।",
+ "expect": "no_forbidden"
+},
+{
+ "name": "HI negation of another item keeps the alcohol",
+ "ingredients": "शराब, रंग रहित",
+ "found": [
+  "शराब"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI alcohol-free flavouring then rum keeps the rum",
+ "ingredients": "अल्कोहल रहित फ्लेवर, रम",
+ "found": [
+  "रम"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI रहित नहीं (not free of) is not a negation",
+ "ingredients": "शराब रहित नहीं",
+ "found": [
+  "शराब"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI sugar-free wine is still wine",
+ "ingredients": "चीनी मुक्त शराब",
+ "found": [
+  "शराब"
+ ],
+ "rules": [
+  "alcoholic-drink-hi"
+ ],
+ "expect": "haram"
+},
+{
+ "name": "HI colour-free then pork keeps the pork",
+ "ingredients": "रंग रहित, सूअर का मांस",
+ "found": [
+  "सूअर का मांस"
+ ],
+ "rules": [
+  "pork-hi"
+ ],
+ "expect": "haram"
 }
  ,
  {
@@ -7846,6 +8097,88 @@
   "name": "DE Bananenchips stay clean",
   "ingredients": "Bananenchips, Datteln, Zucker",
   "expect": "no_forbidden"
+ }
+,
+ {
+  "name": "EN collagen casing of unstated origin",
+  "ingredients": "Chicken sausage, collagen casing",
+  "expect": "doubtful"
+ },
+ {
+  "name": "FR bovine collagen of unstated halal status",
+  "ingredients": "Collag\u00e8ne bovin",
+  "expect": "doubtful"
+ },
+ {
+  "name": "EN marine collagen is excepted",
+  "ingredients": "Marine collagen",
+  "expect": "no_forbidden"
+ },
+ {
+  "name": "EN pork collagen casing is haram",
+  "ingredients": "Pork collagen casing",
+  "expect": "haram",
+  "reasons": 1
+ },
+ {
+  "name": "Real product 5027615046358: pork sausage with beef collagen casing",
+  "ingredients": "Water, Pork (29%), Rusk (Wheat Flour, Salt), Pork Rind, Beef (3%), Salt, Pork Fat, Dextrose, Yeast Extract, Stabiliser (Triphosphates), Sugar, Spices (Black Pepper, Ginger, Nutmeg), Preservative (Sodium Sulphite), Spice Extracts (Coriander, Nutmeg, Pepper), Antioxidant (Sodium Ascorbate), Herb Extract (Sage). Beef Collagen Casings (Collagen, Water, Cellulose).",
+  "expect": "haram"
+ },
+ {
+  "name": "ML pork meat",
+  "ingredients": "പന്നിയിറച്ചി",
+  "expect": "haram"
+ },
+ {
+  "name": "ML pork fat",
+  "ingredients": "പന്നിക്കൊഴുപ്പ്",
+  "expect": "haram"
+ },
+ {
+  "name": "ML gelatin",
+  "ingredients": "ജെലാറ്റിൻ",
+  "expect": "doubtful"
+ },
+ {
+  "name": "ML gelatin older chillu form",
+  "ingredients": "ജെലാറ്റിന്‍",
+  "expect": "doubtful"
+ },
+ {
+  "name": "ML alcoholic drink",
+  "ingredients": "മദ്യം",
+  "expect": "haram"
+ },
+ {
+  "name": "ML rum",
+  "ingredients": "റം",
+  "expect": "haram"
+ },
+ {
+  "name": "ML ethanol",
+  "ingredients": "എഥനോൾ",
+  "expect": "doubtful"
+ },
+ {
+  "name": "ML artificial colour is clean",
+  "ingredients": "കൃത്രിമ നിറം",
+  "expect": "no_forbidden"
+ },
+ {
+   "name": "EN sugar with E1517",
+   "ingredients": "sugar, E1517",
+   "expect": "doubtful"
+ },
+ {
+   "name": "EN sugar with humectant E1517",
+   "ingredients": "sugar, humectant (E1517)",
+   "expect": "doubtful"
+ },
+ {
+   "name": "EN sugar with E1505",
+   "ingredients": "sugar, E1505",
+   "expect": "no_forbidden"
  },
  {"name": "EL wine sauce (genitive)", "ingredients": "σάλτσα κρασιού", "found": ["κρασιου"], "expect": "haram"},
  {"name": "EL alcoholic drinks", "ingredients": "οινοπνευματώδη ποτά", "expect": "haram"},
