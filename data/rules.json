@@ -334,7 +334,7 @@
     {
       "id": "alcohol",
       "level": "doubtful",
-      "pattern": "\\balcoholic (?:extract|solution|tincture)\\b|(?<![а-яё])(?:спирт|этанол)(?![а-яё])|(?<![α-ω])(?:αλκοολ|αιθανολ[α-ω]*|οινοπνευμα(?!τωδ))|\\b(?:alcools(?! de sucre)|alcool|alcohol|alkohol|alkoholu|alkol|alcol|ethanol|ethyl alcohol|alcool ethylique|aalkolo\\w*|alkolo\\w*|etanol[oi]?|ethylalkohol|ethylalcohol|alkoholhaltig\\w*|alcoholhoudend\\w*|weingeist)\\b|アルコール|エタノール|発酵調味料|에탄올|알코올|알콜|주정",
+      "pattern": "\\balcoholic (?:extract|solution|tincture)\\b|(?<![а-яё])(?:спирт|этанол)(?![а-яё])|(?<![α-ω])(?:αλκοολ|αιθανολ[α-ω]*|οινοπνευμα(?!τωδ))|\\b(?:alcools(?! de sucre)|alcool|alcohol|alkohol|alkoholu|alkol|alcol|ethanol|ethyl alcohol|alcool ethylique|aalkolo\\w*|alkolo\\w*|etanol[oi]?|ethylalkohol|etylalkohol|ethylalcohol|lih|lihu|spirytus|alkoholhaltig\\w*|alcoholhoudend\\w*|weingeist)\\b|アルコール|エタノール|発酵調味料|에탄올|알코올|알콜|주정",
       "explanation": {
         "en": "Contains alcohol (ethanol) of unstated origin. Alcohol from wine or dates is forbidden; for other ethanol in small, non-intoxicating amounts (as in flavourings), scholars differ (Hanafi school, MUI, MUIS allow it). Check the source.",
         "fr": "Contient de l’alcool (éthanol) d’origine non précisée. L’alcool de vin ou de datte est interdit ; pour un autre éthanol en petite quantité non enivrante (comme dans les arômes), les avis divergent (école hanafite, MUI, MUIS l’autorisent). Vérifiez l’origine.",
@@ -548,7 +548,7 @@
     {
       "id": "gelatin",
       "level": "doubtful",
-      "pattern": "gelatine[a-z]*|\\b(?:gelatin[ae]?|grenetina)\\b|\\b(?:jelatin[a-z]*|j[ae]latiin|zelatyn[a-z]*|zelatin(?:a|e|i|o|u|y|om|ou)?|liivate[a-z]*|liivatte[a-z]*|(?:e|ins(?: no\\.?)?)[ .\\-–]{0,2}441|gelling agents?\\s?:?\\s?441)\\b|(?<![a-zа-яё])е[ .\\-–]{0,2}441\\b|(?:(?<=\\()|(?<=, )|(?<=,))441(?=\\s*[,)])|جيلاتين|ژلاتین|ژلاتين|(?<![а-яё])желатин[а-яё]*|(?<![α-ω])ζελατιν[α-ω]*|ゼラチン|젤라틴|جیلاتین|\\bj[ae]laa?tiin(?:ka|ku)?\\b|(?<![a-z])[a-z]*(?<!kala)(?<!kalan)liivat+e[a-z]*|জেলাটিন|जिलेट[िी]न|ജെലാറ്റി(?:ൻ|ന്‍|ന്)|[ጄጀ][ላል]ቲን",
+      "pattern": "gelatine[a-z]*|\\b(?:gelatin[ae]?|grenetina)\\b|\\b(?:jelatin[a-z]*|j[ae]latiin|zelatyn[a-z]*|zelatin[a-z]*|liivate[a-z]*|liivatte[a-z]*|(?:e|ins(?: no\\.?)?)[ .\\-–]{0,2}441|gelling agents?\\s?:?\\s?441)\\b|(?<![a-zа-яё])е[ .\\-–]{0,2}441\\b|(?:(?<=\\()|(?<=, )|(?<=,))441(?=\\s*[,)])|جيلاتين|ژلاتین|ژلاتين|(?<![а-яё])желатин[а-яё]*|(?<![α-ω])ζελατιν[α-ω]*|ゼラチン|젤라틴|جیلاتین|\\bj[ae]laa?tiin(?:ka|ku)?\\b|(?<![a-z])[a-z]*(?<!kala)(?<!kalan)liivat+e[a-z]*|জেলাটিন|जिलेट[िी]न|ജെലാറ്റി(?:ൻ|ന്‍|ന്)|[ጄጀ][ላል]ቲን",
       "explanation": {
         "en": "Gelatin of unstated origin: often pork in Europe, unless it says halal beef or fish.",
         "fr": "Gélatine d’origine non précisée : souvent de porc en Europe, sauf mention bœuf halal ou poisson.",
