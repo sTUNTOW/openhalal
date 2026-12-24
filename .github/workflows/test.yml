@@ -19,6 +19,7 @@ jobs:
           node-version: 22
       - run: python scripts/validate_rules.py
       - run: python -m unittest scripts/test_validate_rules.py
+      - run: python -m unittest scripts/test_fetch_ocr_assets.py
       - run: cd python && python -m pytest -q tests
       - run: python -m pytest -q server/tests
       - run: python -m pytest -q bots/telegram/tests
@@ -34,6 +35,7 @@ jobs:
       - run: cd js && npm test
       - run: python3 scripts/sync.py && python3 scripts/compare_engines.py
       - run: python3 scripts/sync.py && node --test extension/test.mjs
+      - run: node --test web/*.test.js
   dart:
     runs-on: ubuntu-latest
     steps:
