@@ -9631,5 +9631,65 @@
   "rules": [
    "alcoholic-drink"
   ]
+ },
+ {
+  "name": "RO lard",
+  "ingredients": "făină de grâu, untură, sare",
+  "expect": "haram"
+ },
+ {
+  "name": "RO pork (already works)",
+  "ingredients": "carne de porc 80%, apă, sare",
+  "expect": "haram"
+ },
+ {
+  "name": "RO ham, cedilla spelling",
+  "ingredients": "şuncă",
+  "expect": "haram"
+ },
+ {
+  "name": "RO gelatin",
+  "ingredients": "zahăr, sirop de glucoză, gelatină, acidifiant: acid citric",
+  "expect": "doubtful"
+ },
+ {
+  "name": "RO beer",
+  "ingredients": "malț, apă, bere 5%",
+  "expect": "haram"
+ },
+ {
+  "name": "RO cognac",
+  "ingredients": "coniac",
+  "expect": "haram"
+ },
+ {
+  "name": "RO rachiu",
+  "ingredients": "rachiu",
+  "expect": "haram"
+ },
+ {
+  "name": "RO vodka",
+  "ingredients": "vodcă",
+  "expect": "haram"
+ },
+ {
+  "name": "RO ethanol",
+  "ingredients": "zahăr, alcool etilic de origine agricolă, arome",
+  "expect": "doubtful"
+ },
+ {
+  "name": "RO unt is not untură",
+  "ingredients": "unt 82% grăsime",
+  "expect": "no_forbidden"
+ },
+ {
+  "name": "RO vinete is not vin",
+  "ingredients": "vinete coapte 80%, ulei de floarea-soarelui, ceapă, sare",
+  "expect": "no_forbidden"
+ },
+ {
+  "name": "RO wine vinegar",
+  "ingredients": "castraveți, apă, oțet de vin, sare",
+  "expect": "no_forbidden"
  }
 ]
