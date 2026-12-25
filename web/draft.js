@@ -54,10 +54,15 @@
   // line out of a label is exactly what a reader does.
   const CONTAINS_MIN = 8;
 
-  // How long one remembered key may be. A key is compared and searched, never
-  // shown, so the cap only bounds the stored payload: twenty-four keys of 400
+  // How long one remembered entry may be. A key is compared and searched, never
+  // shown, so the cap only bounds the stored payload: twenty-four entries of 400
   // characters is under 10 KB, well inside what sessionStorage accepts, which matters
-  // because a write that fails for size would lose the whole tombstone.
+  // because a write that fails for size would lose the whole tombstone. A text longer
+  // than the cap is kept as two entries, its head and its tail, because a line copied
+  // from the end of a long label has to be recognised as well as one from the start,
+  // and one entry capped at its head would only ever see the start. A long text
+  // therefore costs two of the twenty-four, which is the count the memory is bounded
+  // by.
   const HELD_KEY_MAX = 400;
 
   // Two texts that differ only in spacing, case, Unicode form, invisible
@@ -86,6 +91,19 @@
     // The stored key is capped; a candidate being compared is not, because a long
     // paste must not be able to hide the remembered text in its tail.
     return cap === false ? key : key.slice(0, HELD_KEY_MAX);
+  }
+
+  // The stored form of one text. Short enough to fit the cap, that is one entry. Longer
+  // than the cap, it is two: the head and the tail of the same key, so containment
+  // finds a line from either end of a long label. Both are ordinary entries, compared
+  // the same way as any other.
+  function heldKeys(value) {
+    const key = heldKey(value, false);
+    // A text with nothing in it is still one entry, an empty key, rather than no
+    // entry at all: it has to come back into review instead of being checked because
+    // there was nothing to compare.
+    if (key.length <= HELD_KEY_MAX) return [key];
+    return [key.slice(0, HELD_KEY_MAX), key.slice(-HELD_KEY_MAX)];
   }
 
   // Exact keys cannot cover text derived from a discarded photo text: the same
@@ -156,13 +174,17 @@
     const stillReview = photoKind(next);
     const addKey = (list, text, cap, keepFirst) => {
       if (!text || !String(text).trim()) return;
-      const key = heldKey(text);
-      if (list.indexOf(key) !== -1) return;
-      list.push(key);
-      while (list.length > cap) {
-        // A review's first entry is the reading and stays: dropping it would let a long
-        // correction erase the text the photo actually said.
-        list.splice(keepFirst ? 1 : 0, 1);
+      // One text can be two entries, its head and its tail, and each is added on its
+      // own so a text that is already half remembered still gains the half that is
+      // missing.
+      for (const key of heldKeys(text)) {
+        if (list.indexOf(key) !== -1) continue;
+        list.push(key);
+        while (list.length > cap) {
+          // A review's first entry is the reading and stays: dropping it would let a long
+          // correction erase the text the photo actually said.
+          list.splice(keepFirst ? 1 : 0, 1);
+        }
       }
     };
     // The texts this review has settled on, one entry per distinct text, bounded. The
@@ -230,7 +252,7 @@
     // the previous one's text, and the persistent memory knows nothing of this one's. A
     // text arriving whole also has to answer to what is in the box right now when the box is
     // holding a photo's text, because a correction the reader has typed may not have settled yet.
-    const memory = (options && options.box && state.photo ? [heldKey(state.text)] : [])
+    const memory = (options && options.box && state.photo ? heldKeys(state.text) : [])
       .concat(Array.isArray(state.shown) ? state.shown : [])
       .concat(state.held || []);
     // An empty key is still a key. A text that normalises to nothing, punctuation or a

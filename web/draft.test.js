@@ -348,13 +348,28 @@ test('text derived from a discarded photo text comes back into review', () => {
   assert.equal(D.edit(discard, 'sel, acide citrique').kind, 'typed', 'a short unrelated fragment is still typed');
 });
 
-// A key is capped in length so the stored payload cannot fail for size, and the
-// cap is the same on both sides of the comparison.
-test('a very long photo text still round-trips through the tombstone', () => {
-  const long = 'sucre, '.repeat(400) + 'gelatine de porc.';
+// A key is capped in length so the stored payload cannot fail for size, and the cap is
+// the same on both sides of the comparison. A text longer than the cap is kept at both
+// ends: comparing against the head alone recognises a line from the start of a long
+// label and misses one from the end, which is a photo text arriving as typed text with
+// a verdict and no confirmation.
+test('a very long photo text is remembered at both ends, not only its head', () => {
+  const head = 'sucre, sirop de glucose, gelatine de porc, arome naturel de rhum, ';
+  const tailLine = 'gelatine de porc, conservateur: sorbate de potassium.';
+  let long = '';
+  while (long.length < 430) long += head;
+  long = long.trim() + ' ' + tailLine;
+  assert.ok(long.length > 400, 'the text is longer than one key');
+
   const photo = D.commit(D.createDraft(), { text: long, kind: 'photoPending', photo: true, fromPhoto: true });
-  assert.ok(photo.held[0].length <= 400, 'the key is capped');
-  assert.equal(D.edit(D.cancel(photo), long).kind, 'photoPending', 'and the same text is still recognised');
+  assert.equal(photo.held.length, 2, 'a long text costs two entries, its head and its tail');
+  assert.ok(photo.held.every((key) => key.length <= 400), 'and each entry is capped');
+  assert.notEqual(photo.held[0], photo.held[1], 'they are not the same entry twice');
+
+  const discard = D.cancel(photo);
+  assert.equal(D.edit(discard, long).kind, 'photoPending', 'the whole text is still recognised');
+  assert.equal(D.edit(discard, tailLine).kind, 'photoPending', 'and so is a line from the end of it');
+  assert.equal(D.edit(discard, 'sucre, sirop de glucose').kind, 'photoPending', 'and a line from the start');
 });
 
 // A review can end by being replaced rather than discarded: an example, a barcode

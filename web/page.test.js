@@ -1239,6 +1239,52 @@ test('a link carrying the discarded photo text goes back into review', async () 
   assert.equal(p.state().verdict, null);
 });
 
+// A long label is remembered at both ends, so the line the reader copies off the end of
+// it is not checked as if they had typed it. Only its first 400 characters used to be
+// kept, and a line from past that point came back as typed text with a verdict and no
+// confirmation.
+test('a line from the end of a long photo text is not checkable after a discard', async () => {
+  const head = 'sucre, sirop de glucose, gelatine de porc, arome naturel de rhum, ';
+  const tailLine = 'gelatine de porc, conservateur: sorbate de potassium.';
+  let long = '';
+  while (long.length < 430) long += head;
+  long = long.trim() + ' ' + tailLine;
+
+  const p = await open({ photoText: long });
+  await p.photo();
+  p.click('photo-cancel');
+  assert.equal(p.state().review, false, 'the photo is discarded');
+  assert.equal(p.state().text, '', 'and the box is empty');
+  const before = p.state().checks;
+
+  // The reader clicking into the empty box and pasting: the browser reports the value
+  // it is about to replace, so this is an authored edit and the memory is what decides
+  // it. A paste with no capture in front of it is decided by the unauthored rule
+  // instead, which would pass this test whether the memory held the tail or not.
+  // The field is replaced by a discard, so it is looked up again for each paste rather
+  // than held.
+  const pasteLine = (line) => {
+    const box = p.$('ing');
+    fire(box, 'focusin');
+    fire(box, 'beforeinput', { inputType: 'insertFromPaste', value: '' });
+    box.value = line;
+    fire(box, 'input', { inputType: 'insertFromPaste' });
+  };
+
+  pasteLine(tailLine);
+  await tick();
+  assert.equal(p.state().review, true, 'the line from the end goes back into review');
+  assert.equal(p.state().verdict, null, 'and is not checked');
+  assert.equal(p.state().checks, before, 'the checker is not called');
+
+  p.click('photo-cancel');
+  pasteLine('sucre, sirop de glucose');
+  await tick();
+  assert.equal(p.state().review, true, 'the line from the start does too');
+  assert.equal(p.state().verdict, null);
+  assert.equal(p.state().checks, before, 'and the checker is still not called');
+});
+
 // The marker in a link is advisory: it says a photo produced the text, and it
 // cannot override what the page already knows about that exact text.
 test('a link marked as a confirmed photo cannot check the text it says was discarded', async () => {
