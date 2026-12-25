@@ -266,9 +266,16 @@ test('a correction cleared or edited without settling is still remembered', () =
   const cleared = D.edit(D.edit(land(), 'salt'), '');
   assert.equal(D.edit(D.cancel(cleared), 'salt').kind, 'photoPending', 'cleared in one edit, no settle');
 
-  // Deleted from the middle and from the front, with no settle anywhere.
+  // Deleted from the middle, with no settle anywhere. Two characters at once is a
+  // replacement, so what it replaced is remembered on the way out.
   assert.equal(D.edit(D.cancel(D.edit(D.edit(land(), 'salt'), 'st')), 'salt').kind, 'photoPending', 'deleted from the middle, no settle');
-  assert.equal(D.edit(D.cancel(D.edit(D.edit(land(), 'salt'), 'alt')), 'salt').kind, 'photoPending', 'deleted from the front, no settle');
+
+  // A single character deleted at the front is a keystroke, and a keystroke does not add
+  // the text it left behind: the review's memory is for texts the box settled on, and
+  // adding every intermediate one is what evicts the correction the reader made. The
+  // settle that follows the pause is what remembers it.
+  const front = D.edit(D.edit(land(), 'salt'), 'alt');
+  assert.equal(D.edit(D.cancel(settle(front)), 'salt').kind, 'photoPending', 'deleted from the front, after the box settles');
 
   // A word changed, with no settle anywhere.
   const changed = D.edit(D.commit(D.createDraft(), { text: 'sugar, pork gelatin, salt', kind: 'photoPending', photo: true, fromPhoto: true }), 'sugar, beef gelatin, salt');
@@ -370,6 +377,88 @@ test('a very long photo text is remembered at both ends, not only its head', () 
   assert.equal(D.edit(discard, long).kind, 'photoPending', 'the whole text is still recognised');
   assert.equal(D.edit(discard, tailLine).kind, 'photoPending', 'and so is a line from the end of it');
   assert.equal(D.edit(discard, 'sucre, sirop de glucose').kind, 'photoPending', 'and a line from the start');
+});
+
+// A burst of keystrokes at the front of a review used to add every intermediate text to
+// the review's memory, so a settled correction was evicted after a few characters and was
+// checked as typed when it was pasted back. Only a single-character insertion or deletion
+// is exempt: a replacement is still remembered.
+test('typing at the front of a review does not evict a correction', () => {
+  const reading = 'sucre, gelatine de porc, arome naturel';
+  // Neither correction is part of the other: the test is about what the memory keeps, not
+  // about what containment would find inside a longer text.
+  const correctionA = 'colorant: carmin, acide citrique, sel';
+  const correctionB = 'gelatine de porc, sucre, dextrose, sel';
+  const landed = D.commit(D.createDraft(), { text: reading, kind: 'photoPending', photo: true, fromPhoto: true });
+  const settledA = settle(D.edit(landed, correctionA));
+  const settledB = settle(D.edit(settledA, correctionB));
+
+  // Ten keystrokes at the front, none of them a replacement.
+  let typed = settledB;
+  for (let i = 1; i <= 10; i += 1) typed = D.edit(typed, 'x'.repeat(i) + correctionB);
+  const discarded = D.cancel(typed);
+
+  assert.equal(D.edit(discarded, correctionA).kind, 'photoPending', 'the settled correction is still remembered');
+  assert.equal(D.edit(discarded, correctionB).kind, 'photoPending', 'and so is the other one');
+});
+
+// js/engine.js strips a wider set of invisible characters than the key used to, so
+// Arabic text carrying an RLM compared as different words and got a verdict. The two sets
+// are held equal here: the engine cannot be imported (js/ is untouched by this change), so
+// the test is what keeps them from drifting.
+test('the key strips the invisible characters the engine strips', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'js', 'engine.js'), 'utf8');
+  const literal = /const INVISIBLE = \/(\[[^\]]+\])\/g;/.exec(source);
+  assert.ok(literal, 'the engine still declares an INVISIBLE class');
+  const engineSet = new RegExp(literal[1], 'g');
+  const strips = (pattern, code) => {
+    pattern.lastIndex = 0;
+    return pattern.test(String.fromCharCode(code));
+  };
+  const missing = [];
+  for (let code = 0; code <= 0x3000; code += 1) {
+    if (strips(engineSet, code) && !strips(D.INVISIBLE, code)) missing.push(code.toString(16));
+  }
+  assert.deepEqual(missing, [], 'every character the engine strips is stripped from the key too');
+});
+
+test('Arabic text carrying an RLM comes back into review', () => {
+  const base = '\u0633\u0643\u0631\u060C \u062C\u064A\u0644\u0627\u062A\u064A\u0646 \u062E\u0646\u0632\u064A\u0631\u060C \u0645\u0644\u062D';
+  const withRlm = '\u0633\u0643\u0631\u060C \u062C\u064A\u0644\u0627\u062A\u064A\u0646 \u200F\u062E\u0646\u0632\u064A\u0631\u060C \u0645\u0644\u062D';
+  const photo = D.commit(D.createDraft(), { text: base, kind: 'photoPending', photo: true, fromPhoto: true });
+  assert.equal(D.edit(D.cancel(photo), withRlm).kind, 'photoPending', 'the direction mark does not make it typed text');
+});
+
+// The exact comparison used to be made against the candidate's first 400 characters, so two
+// different long texts that start the same way answered for each other.
+test('two different long texts do not answer for each other', () => {
+  const head = 'sucre, sirop de glucose, gelatine de porc, arome naturel de rhum, ';
+  let stem = '';
+  while (stem.length < 430) stem += head;
+  const a = stem + 'sel, acide citrique';
+  const b = stem + 'colorant: carmin, conservateur: sorbate de potassium';
+  assert.equal(D.heldKey(a), D.heldKey(b), 'the two do share their first 400 characters');
+
+  const photo = D.commit(D.createDraft(), { text: a, kind: 'photoPending', photo: true, fromPhoto: true });
+  const discarded = D.cancel(photo);
+  assert.equal(D.adopt(discarded, b, 'example').kind, 'example', 'a different long text is not the one remembered');
+  assert.equal(D.adopt(discarded, a, 'example').kind, 'photoPending', 'and the text that was remembered still is');
+});
+
+// The persistent memory is ordered by when a text was last seen, so the text that has just
+// ended a review is not evicted ahead of entries nobody has seen for longer.
+test('the persistent memory is ordered by when a text was last seen', () => {
+  const land = (state, text) => D.commit(state, { text: text, kind: 'photoPending', photo: true, fromPhoto: true });
+  const word = (n) => 'ingredient number ' + String(n).padStart(2, '0') + ' from the label';
+  let state = D.createDraft();
+  for (let i = 0; i < 24; i += 1) state = land(state, word(i));
+  assert.equal(state.held.length, 24, 'the memory is full');
+
+  state = land(state, word(0));
+  state = land(state, word(24));
+  const outside = D.cancel(state);
+  assert.equal(D.edit(outside, word(0)).kind, 'photoPending', 'the text seen again survives');
+  assert.equal(D.edit(outside, word(1)).kind, 'typed', 'and the one nobody has seen since is the one evicted');
 });
 
 // A review can end by being replaced rather than discarded: an example, a barcode

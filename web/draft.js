@@ -65,6 +65,14 @@
   // by.
   const HELD_KEY_MAX = 400;
 
+  // The characters a reader cannot see. js/engine.js strips the same set from the text
+  // it scans, and a key that stripped less would call the same words different: Arabic
+  // text copied out of a source carries the RLM and the directional marks, and a
+  // tombstone that missed them would hand that text to the checker as typed. The two
+  // sets are held equal by a test, because js/ is shared with the other platforms and
+  // this change does not touch it.
+  const INVISIBLE = /[\u00AD\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u0640]/g;
+
   // Two texts that differ only in spacing, case, Unicode form, invisible
   // characters, diacritics or punctuation are the same words, and a tombstone a
   // zero-width space walks past is not worth having. The page supports Arabic, so
@@ -76,7 +84,7 @@
       // remove marks that do not compose, which is how "gelatine" and "gélatine"
       // became different keys.
       .normalize('NFKD')
-      .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF\u0640]/g, '')
+      .replace(INVISIBLE, '')
       .replace(/\p{M}+/gu, '')
       .toLowerCase()
       // Case folding in JS stops at the pairs it knows: the Turkish dotted and
@@ -104,6 +112,23 @@
     // there was nothing to compare.
     if (key.length <= HELD_KEY_MAX) return [key];
     return [key.slice(0, HELD_KEY_MAX), key.slice(-HELD_KEY_MAX)];
+  }
+
+  // Whether a text is already covered by the review's memory: a remembered text sits
+  // inside it, or it sits inside a remembered one. The comparison the checker's gate uses
+  // is containment, so a text that is covered is recognised when it comes back and adding
+  // it again would only evict something else. This is what stops a burst of typing at the
+  // front or in the middle of a review from filling the set with intermediate texts: every
+  // one of them still contains the text the burst started from.
+  function covered(list, text) {
+    const key = heldKey(text, false);
+    if (!key) return false;
+    return list.some((entry) => {
+      if (!entry) return false;
+      if (entry === key) return true;
+      if (entry.length < CONTAINS_MIN) return false;
+      return key.indexOf(entry) !== -1 || entry.indexOf(key) !== -1;
+    });
   }
 
   // Exact keys cannot cover text derived from a discarded photo text: the same
@@ -178,7 +203,15 @@
       // own so a text that is already half remembered still gains the half that is
       // missing.
       for (const key of heldKeys(text)) {
-        if (list.indexOf(key) !== -1) continue;
+        const at = list.indexOf(key);
+        if (at !== -1) {
+          // A review's first entry is the reading and stays where it is. The persistent
+          // memory is ordered by when a text was last seen, so a key that comes back
+          // moves to the end: the text that has just ended a review is not evicted
+          // ahead of one nobody has seen for longer.
+          if (keepFirst) continue;
+          list.splice(at, 1);
+        }
         list.push(key);
         while (list.length > cap) {
           // A review's first entry is the reading and stays: dropping it would let a long
@@ -213,10 +246,12 @@
       if (!now.trim()) addKey(shown, was, REVIEW_CAP, true);
       // And an edit that replaces the text with something which is neither an extension nor
       // a truncation of it adds what it replaced: a word changed, a paste over, a text
-      // deleted from the middle or the front. A burst of typing or backspacing only ever
-      // extends or truncates, so it adds nothing here and still collapses into one settled
-      // entry.
-      else if (!now.startsWith(was) && !was.startsWith(now)) addKey(shown, was, REVIEW_CAP, true);
+      // deleted from the middle or the front. Not when the memory already covers it,
+      // though: a burst of keystrokes at the front or in the middle of a review leaves
+      // texts that all still contain the text the burst started from, and adding each one
+      // would evict the correction the reader actually settled on, which would then be
+      // checked as typed when it was pasted back.
+      else if (!now.startsWith(was) && !was.startsWith(now) && !covered(shown, was)) addKey(shown, was, REVIEW_CAP, true);
     }
     // A review that stops being the thing in the box writes what it settled on into the
     // persistent memory, whatever ended it: a discard, a second photo, a replacement, or a
@@ -226,10 +261,10 @@
       const ending = (Array.isArray(state.shown) ? state.shown.slice() : []);
       addKey(ending, state.text, REVIEW_CAP, true);
       for (const key of ending) {
-        if (held.indexOf(key) === -1) {
-          held.push(key);
-          while (held.length > HELD_CAP) held.shift();
-        }
+        const at = held.indexOf(key);
+        if (at !== -1) held.splice(at, 1);
+        held.push(key);
+        while (held.length > HELD_CAP) held.shift();
       }
     }
     if (fromPhoto) addKey(held, next.text, HELD_CAP, false);
@@ -261,7 +296,10 @@
     // key instead, so any text with nothing in it counts as a match: the conservative
     // direction, and there is nothing in it to check anyway.
     const candidate = heldKey(value, false);
-    if (memory.indexOf(heldKey(value)) !== -1) return true;
+    // A long text is two entries, so "the same text" means both of its ends are there.
+    // Comparing the candidate's first 400 characters instead would let two different
+    // long texts collide on that prefix and answer for each other.
+    if (heldKeys(value).every((key) => memory.indexOf(key) !== -1)) return true;
     if (options && options.exactOnly) return false;
     if (!candidate) return false;
     return memory.some((entry) => sharesRun(candidate, entry));
@@ -395,6 +433,8 @@
     KINDS: KINDS,
     normaliseText: normaliseText,
     heldKey: heldKey,
+    INVISIBLE: INVISIBLE,
+    covered: covered,
     createDraft: createDraft,
     commit: commit,
     edit: edit,

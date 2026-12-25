@@ -520,8 +520,14 @@
   function adoptState(next, quiet) {
     if (!next) return false;
     // The draft moving on is what makes an outstanding request stale, so this is
-    // the one place that has to say so.
-    abandonRequest();
+    // the one place that has to say so. A quiet transition is not the draft moving on:
+    // it is the same text written down once the box has settled, and taking a request's
+    // status line, or a low-confidence warning, with it would erase what the reader is
+    // still reading.
+    if (!quiet) {
+      abandonRequest();
+      notice = null;
+    }
     draft = next;
     remember(draft.kind === 'photoPending' ? { text: draft.text, shown: draft.shown } : null);
     if (draft.kind === 'photoPending' || draft.kind === 'photoConfirmed') {
@@ -529,7 +535,6 @@
     } else {
       cancelSettle();
     }
-    notice = null;
     render();
     return true;
   }
@@ -560,9 +565,13 @@
         sessionStorage.removeItem(HELD_STAMP);
         sessionStorage.removeItem(HELD_KEY);
       } else {
+        // The payload is written before the stamp that points at it. A quota error lands
+        // on the large write, so this order leaves the previous payload and its previous
+        // stamp still agreeing with each other: the older tombstone survives instead of
+        // being replaced by a stamp that points at nothing.
         const heldStamp = String(Date.now()) + ':' + Math.random();
-        sessionStorage.setItem(HELD_STAMP, heldStamp);
         sessionStorage.setItem(HELD_KEY, JSON.stringify({ held: held, stamp: heldStamp }));
+        sessionStorage.setItem(HELD_STAMP, heldStamp);
       }
     } catch (_) { /* what is stored stays stored */ }
     try {
@@ -571,12 +580,13 @@
         sessionStorage.removeItem(PENDING_KEY);
         return;
       }
-      sessionStorage.setItem(PENDING_STAMP, stamp);
+      // Same order as the tombstone above, for the same reason.
       sessionStorage.setItem(PENDING_KEY, JSON.stringify({
         text: pending === null ? null : pending.text,
         shown: pending === null || !Array.isArray(pending.shown) ? [] : pending.shown,
         stamp: stamp,
       }));
+      sessionStorage.setItem(PENDING_STAMP, stamp);
     } catch (_) {
       // A write that failed changes nothing: what is stored stays stored, because
       // deleting it here would throw away a good tombstone for a bad quota.
@@ -616,6 +626,10 @@
   }
 
   function startRequest(kind) {
+    // A settle that is already scheduled would land inside this request, move the draft
+    // and make the request stale before its answer arrives, which drops the answer and
+    // its error without a word. The request comes first.
+    cancelSettle();
     // Whatever the last request was saying belongs to the last request.
     notice = null;
     renderNotice();
@@ -651,6 +665,15 @@
     return ocr ? ocr.copy($('lang').value) : null;
   }
 
+  // The reader's copy arrives with the module, so it is missing exactly while the module
+  // is still loading, which is when the busy line has to be shown: a second photo chosen
+  // then would otherwise say nothing at all. These are the page's own words, used only
+  // until the module can speak for itself.
+  const OCR_FALLBACK = {
+    busy: 'Still reading the first photo: one moment.',
+    failed: 'Text recognition failed.',
+  };
+
   function currentResult() {
     // A photo waiting for confirmation gets no verdict, and no checker call: a
     // misread word could turn a forbidden ingredient into "nothing found".
@@ -673,7 +696,7 @@
     if (notice) {
       if (notice.source === 'ocr') {
         const words = photoWords();
-        message = words ? words[notice.key] || '' : '';
+        message = (words && words[notice.key]) || OCR_FALLBACK[notice.key] || '';
       } else {
         message = uiText(notice.key, notice.fallback || '');
       }
@@ -770,7 +793,13 @@
     const old = $('ing');
     const fresh = old.cloneNode(false);
     fresh.value = draft.text;
-    if (englishUI.has(old)) englishUI.set(fresh, englishUI.get(old));
+    if (englishUI.has(old)) {
+      englishUI.set(fresh, englishUI.get(old));
+      // The replaced node is gone from the page, so it goes from the map too: every
+      // discard replaces the field, and keeping each one would grow the map for the whole
+      // session.
+      englishUI.delete(old);
+    }
     old.replaceWith(fresh);
     // The capture belongs to the element that was replaced, so it goes in the same
     // step: the two cannot get out of step with each other. The focus goes with it
@@ -971,7 +1000,13 @@
     finishRequest(request);
     commit({ text: result.text, kind: 'photoPending', photo: true, confidence: result.confidence, fromPhoto: true });
     resetEditor();
-    if (Number.isFinite(result.confidence) && result.confidence < 60) setNotice({ source: 'ocr', key: 'hard' });
+    // A cut list is worse than a doubtful read: the end of it was never seen. Either way
+    // the text is under review, and the line says which of the two it is.
+    if (result.truncated) {
+      setNotice({ source: 'ui', key: 'photoTruncated', fallback: 'The photo had more text than fits: check the end of the list.' });
+    } else if (Number.isFinite(result.confidence) && result.confidence < 60) {
+      setNotice({ source: 'ocr', key: 'hard' });
+    }
     $('ing').focus();
   }
 

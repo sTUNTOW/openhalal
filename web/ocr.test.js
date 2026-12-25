@@ -216,6 +216,59 @@ test('a canvas that cannot encode fails the scan instead of passing the photo th
   );
 });
 
+// The cut lands on a separator, not in the middle of a word: half an ingredient reads as
+// nothing at all, and the end of a cut list is a part of the label nobody has seen.
+test('a read longer than the cap is cut on a boundary and says so', () => {
+  const long = 'sucre, gelatine de porc, colorant: carmin, sel, '.repeat(120);
+  const result = OCR.toResult({ text: long, confidence: 91 });
+  assert.equal(result.truncated, true, 'the answer says the read was cut');
+  assert.ok(result.text.length <= OCR.MAX_TEXT_LENGTH, 'and it is within the cap');
+  assert.ok(long.startsWith(result.text), 'the kept part is the start of the read');
+  const kept = result.text.split(/[\s,]+/).filter(Boolean).pop();
+  assert.ok(long.split(/[\s,]+/).includes(kept), 'and it does not end in half a word');
+  assert.equal(result.confidence, 91, 'the confidence comes through');
+
+  const text = 'sucre, gelatine de porc, colorant: carmin, sel, acide citrique';
+  assert.deepEqual(OCR.truncateText(text, 4000), { text: text, truncated: false }, 'a short read is untouched');
+  assert.ok(!/[,\s]/.test(text[29]), 'the limit itself falls inside a word');
+
+  const cut = OCR.truncateText(text, 30);
+  assert.equal(cut.truncated, true, 'the result says the list was cut');
+  assert.ok(text.startsWith(cut.text), 'and what it kept is the start of the read');
+  const words = text.split(/[\s,]+/);
+  const last = cut.text.split(/[\s,]+/).filter(Boolean).pop();
+  assert.ok(words.includes(last), 'the last word kept is a whole word of the read, not half of one');
+  assert.notEqual(cut.text, text.slice(0, 30), 'which is not where the limit alone would have cut');
+});
+
+// A photo that needs no downscale still has to go through the canvas: the bitmap has had
+// the EXIF rotation applied to its pixels and the File has not, so handing the File on
+// sends a portrait phone photo to the reader sideways.
+test('a photo smaller than the long side still goes through the canvas', async () => {
+  const drawn = [];
+  const originalBitmap = globalThis.createImageBitmap;
+  const originalDocument = globalThis.document;
+  const canvas = {
+    width: 0,
+    height: 0,
+    getContext: () => ({ drawImage: (...args) => drawn.push(args) }),
+    toBlob: (callback) => callback({ size: 11 }),
+  };
+  globalThis.createImageBitmap = async () => ({ width: 800, height: 600, close() {} });
+  globalThis.document = { createElement: () => canvas };
+  try {
+    const file = { size: 10, name: 'small.jpg' };
+    const out = await OCR.prepareImage(file);
+    assert.notEqual(out, file, 'the original file must not be handed on');
+    assert.equal(drawn.length, 1, 'the bitmap was drawn, which is what applies the rotation');
+    assert.equal(canvas.width, 800);
+    assert.equal(canvas.height, 600);
+  } finally {
+    globalThis.createImageBitmap = originalBitmap;
+    globalThis.document = originalDocument;
+  }
+});
+
 test('a worker that arrives after the timeout is terminated, and a retry gets its own', async () => {
   const terminated = [];
   let release;

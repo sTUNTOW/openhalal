@@ -173,7 +173,11 @@
     }
     try {
       const size = targetSize(source.width, source.height, MAX_SIDE);
-      if (size.width === source.width && size.height === source.height) return file;
+      // The canvas is not only for the downscale. The bitmap has already had the photo's
+      // EXIF rotation applied to its pixels, while the File has not: handing the File on
+      // when no downscale is needed would send a sub-1600px portrait photo to the reader
+      // sideways, with the label running up the page. So every photo goes through the
+      // canvas, and the orientation comes with it.
       const canvas = document.createElement('canvas');
       canvas.width = size.width;
       canvas.height = size.height;
@@ -188,6 +192,31 @@
     } finally {
       if (source && source.close) source.close();
     }
+  }
+
+  // The cap, applied on a boundary. Cutting at the limit alone splits the last ingredient
+  // in half, and half an ingredient ("gelatine de po") reads as nothing at all, so the cut
+  // lands on the last separator before the limit instead. The result says it was cut, and
+  // the page keeps that with the text: a list that was cut is a list whose end nobody has
+  // seen.
+  function truncateText(text, limit) {
+    const max = limit === undefined ? MAX_TEXT_LENGTH : limit;
+    if (text.length <= max) return { text: text, truncated: false };
+    const window = text.slice(0, max);
+    const at = Math.max(window.lastIndexOf(','), window.lastIndexOf(';'), window.lastIndexOf('\n'), window.lastIndexOf(' '));
+    return { text: (at > 0 ? window.slice(0, at) : window).trim(), truncated: true };
+  }
+
+  // What the engine's answer becomes. A cap on what it can hand back, so a photograph of a
+  // wall of text does not become a megabyte in a link, applied on a boundary and reported:
+  // a list that was cut is a list whose end nobody has seen.
+  function toResult(data) {
+    const cut = truncateText(String((data && data.text) || '').trim());
+    return {
+      text: cut.text,
+      truncated: cut.truncated,
+      confidence: Number(data && data.confidence) || 0,
+    };
   }
 
   // A canvas that cannot encode has to fail the scan. Handing the original photo
@@ -249,13 +278,7 @@
     }, LOAD_TIMEOUT_MS);
     try {
       const result = await withTimeout(worker.recognize(image), RECOGNISE_TIMEOUT_MS);
-      const data = (result && result.data) || {};
-      // A cap on what the engine can hand back: a photograph of a wall of text
-      // should not become a megabyte in a link.
-      return {
-        text: String(data.text || '').trim().slice(0, MAX_TEXT_LENGTH),
-        confidence: Number(data.confidence) || 0,
-      };
+      return toResult((result && result.data) || {});
     } finally {
       await worker.terminate();
     }
@@ -270,6 +293,9 @@
     DECODE_TIMEOUT_MS: DECODE_TIMEOUT_MS,
     copy: copy,
     encodeCanvas: encodeCanvas,
+    prepareImage: prepareImage,
+    toResult: toResult,
+    truncateText: truncateText,
     openWorker: openWorker,
     targetSize: targetSize,
     recognise: recognise,

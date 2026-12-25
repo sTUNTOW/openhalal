@@ -1224,6 +1224,121 @@ test('a malformed fragment is stripped and decides nothing', async () => {
   assert.equal(p.state().verdict, null, 'and nothing was checked');
 });
 
+// The settle transition writes down text the box was already holding. It used to clear the
+// status line on its way, which wiped the low-confidence warning 250 ms after the photo
+// landed, while the reader was still reading it.
+test('a low-confidence warning is not wiped when the box settles', async () => {
+  const ocr = makeOcr(PHOTO_TEXT);
+  ocr.recognise = async () => ({ text: PHOTO_TEXT, confidence: 30 });
+  const p = await open({ ocr });
+  await p.photo();
+
+  const shown = p.$('photo-status').textContent;
+  assert.ok(shown.trim().length > 0, 'the warning is shown when the photo lands');
+  await p.settle();
+  assert.equal(p.$('photo-status').textContent, shown, 'and it is still there once the box has settled');
+});
+
+// The same settle used to land inside a request that had just started, moving the draft and
+// making the request stale: its answer was dropped without a word.
+test('a photo chosen during a review is not dropped when the box settles', async () => {
+  let release = null;
+  let calls = 0;
+  const ocr = makeOcr(PHOTO_TEXT);
+  const recognise = ocr.recognise;
+  ocr.recognise = (file, options) => {
+    calls += 1;
+    if (calls === 1) return recognise(file, options);
+    return new Promise((resolve) => { release = () => resolve({ text: 'sucre, sel', confidence: 90 }); });
+  };
+
+  const p = await open({ ocr });
+  await p.photo();
+  assert.equal(p.state().review, true, 'the first photo is under review');
+
+  const input = p.$('photo-file');
+  input.files = [{ name: 'second.jpg', size: 1000 }];
+  fire(input, 'change');
+  await p.settle();
+  assert.ok(release, 'the second read started');
+  release();
+  await tick();
+  await tick();
+
+  assert.equal(p.$('ing').value, 'sucre, sel', 'the second photo landed');
+});
+
+// The busy line is shown while the reader is still loading, which is exactly when its copy
+// does not exist yet. A second photo chosen then used to say nothing at all.
+test('a second photo chosen before the reader has loaded still says it is busy', async () => {
+  const p = await open();
+  const input = p.$('photo-file');
+  input.files = [{ name: 'first.jpg', size: 1000 }];
+  fire(input, 'change');
+  input.files = [{ name: 'second.jpg', size: 1000 }];
+  fire(input, 'change');
+
+  assert.ok(p.$('photo-status').textContent.trim().length > 0, 'the busy line is not blank');
+  await tick();
+  await tick();
+  await tick();
+});
+
+// The stamp points at the payload. Written first, a payload write that fails for size leaves
+// a new stamp over an old payload, and the whole tombstone is dropped on the next load.
+test('the tombstone payload is written before the stamp that points at it', async () => {
+  const order = [];
+  const base = memoryStorage();
+  const storage = {
+    getItem: base.getItem,
+    removeItem: base.removeItem,
+    setItem: (key, value) => { order.push(key); base.setItem(key, value); },
+  };
+  const p = await open({ storage });
+  await p.photo();
+  p.click('photo-cancel');
+
+  const tombstone = order.filter((key) => key.indexOf('openhalal-photo-held') === 0);
+  assert.deepEqual(tombstone.slice(0, 2), ['openhalal-photo-held', 'openhalal-photo-held-stamp'], 'the payload goes first');
+});
+
+test('a tombstone write that fails for size leaves the one already stored alone', async () => {
+  const base = memoryStorage();
+  let fail = false;
+  const storage = {
+    getItem: base.getItem,
+    removeItem: base.removeItem,
+    setItem: (key, value) => {
+      if (fail && key === 'openhalal-photo-held') {
+        fail = false;
+        throw new Error('QuotaExceededError');
+      }
+      base.setItem(key, value);
+    },
+  };
+
+  const first = await open({ storage });
+  await first.photo();
+  first.click('photo-cancel');
+
+  const second = await open({ storage, photoText: 'sucre, sel, colorant: carmin' });
+  await second.photo();
+  fail = true;
+  second.click('photo-cancel');
+
+  // A new page on the same storage, pasting the first photo's text.
+  const third = await open({ storage });
+  const box = third.$('ing');
+  fire(box, 'focusin');
+  fire(box, 'beforeinput', { inputType: 'insertFromPaste', value: '' });
+  box.value = PHOTO_TEXT;
+  fire(box, 'input', { inputType: 'insertFromPaste' });
+  await tick();
+
+  assert.equal(third.state().review, true, 'the earlier tombstone survived the failed write');
+  assert.equal(third.state().verdict, null, 'and the text is not checked');
+});
+
 test('a link carrying the discarded photo text goes back into review', async () => {
   const p = await open();
   await p.photo();
