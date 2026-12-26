@@ -1354,6 +1354,86 @@ test('a link carrying the discarded photo text goes back into review', async () 
   assert.equal(p.state().verdict, null);
 });
 
+// The maintainer's first blocking case: an old green verdict must not sit under a barcode
+// while its lookup runs, or after it fails.
+test('the old verdict is hidden while a barcode lookup runs and stays hidden when it fails', async () => {
+  let release = null;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const p = await open({
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : pending),
+  });
+
+  p.type('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the typed text is checked');
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  assert.equal(p.state().verdict, null, 'the old verdict is hidden while the lookup runs');
+
+  release({ json: async () => ({ status: 0 }) });
+  await tick();
+  await tick();
+  assert.equal(p.state().verdict, null, 'and it stays hidden when the product is not found');
+});
+
+test('the old verdict stays hidden when a barcode lookup cannot be reached', async () => {
+  const p = await open({
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : Promise.reject(new Error('offline'))),
+  });
+
+  p.type('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the typed text is checked');
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  await tick();
+  assert.equal(p.state().verdict, null, 'the old verdict is not left standing');
+});
+
+// The maintainer's second blocking case: a barcode answer whose text happens to match a
+// discarded photo's text must keep the product data that decides its verdict.
+test('a barcode answer keeps the tags that make its verdict', async () => {
+  const p = await open({
+    photoText: 'sugar, salt',
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : Promise.resolve({
+        json: async () => ({
+          status: 1,
+          product: {
+            product_name: 'Gummies',
+            ingredients_text: 'sugar, salt',
+            labels_tags: [],
+            additives_tags: [],
+            ingredients_tags: ['en:pork-gelatin'],
+          },
+        }),
+      })),
+  });
+
+  // A photo that reads the same words, then discarded: the page remembers them.
+  await p.photo();
+  assert.equal(p.state().text, 'sugar, salt', 'the photo read the words the barcode answer will carry');
+  p.click('photo-cancel');
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  await tick();
+
+  assert.equal(p.state().review, false, 'a barcode answer is not photo text coming back');
+  assert.ok(p.state().verdict, 'and it is checked');
+  assert.equal(p.state().verdict[1], 'haram', 'the product tag still decides the verdict');
+});
+
 // A long label is remembered at both ends, so the line the reader copies off the end of
 // it is not checked as if they had typed it. Only its first 400 characters used to be
 // kept, and a line from past that point came back as typed text with a verdict and no

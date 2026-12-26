@@ -461,6 +461,19 @@ test('the persistent memory is ordered by when a text was last seen', () => {
   assert.equal(D.edit(outside, word(1)).kind, 'typed', 'and the one nobody has seen since is the one evicted');
 });
 
+// A barcode answer is Open Food Facts' own text, not a photo's coming back, and its product
+// data is what decides the verdict. Treating it as remembered photo text both asked for a
+// confirmation it did not need and dropped the tags.
+test('a barcode answer keeps its product data even when the words look like a photo text', () => {
+  const photo = D.commit(D.createDraft(), { text: 'sugar, salt', kind: 'photoPending', photo: true, fromPhoto: true });
+  const discarded = D.cancel(photo);
+  const product = { name: 'Gummies', labels: [], additives: [], tags: ['en:pork-gelatin'] };
+
+  const answer = D.adopt(discarded, 'sugar, salt', 'barcode', { product: product });
+  assert.equal(answer.kind, 'barcode', 'the barcode answer is not put back under review');
+  assert.deepEqual(answer.product, product, 'and its product data survives');
+});
+
 // A review can end by being replaced rather than discarded: an example, a barcode
 // answer or a link arriving over text that was still waiting. That text was a
 // photo's, so it has to be remembered on the way out.
@@ -533,7 +546,11 @@ test('an example is exempt from containment, a paste is not', () => {
   assert.equal(D.adopt(discard, line, 'example').kind, 'example', 'an example containing the photo text is still checked');
   assert.equal(D.edit(discard, line).kind, 'photoPending', 'the same line pasted is not');
   assert.equal(D.adopt(discard, photo, 'example').kind, 'photoPending', 'but the exact text is still remembered, example or not');
-  assert.equal(D.adopt(discard, line, 'barcode', { product: { name: 'X', labels: [], additives: [], tags: [] } }).kind, 'photoPending', 'a barcode answer is not exempt');
+  // A barcode answer is not photo text coming back: it is Open Food Facts' own text, and its
+  // product data is what decides the verdict, so it is checked as the answer it is.
+  const answer = D.adopt(discard, line, 'barcode', { product: { name: 'X', labels: [], additives: [], tags: ['en:pork-gelatin'] } });
+  assert.equal(answer.kind, 'barcode', 'a barcode answer is checked, not put back under review');
+  assert.deepEqual(answer.product.tags, ['en:pork-gelatin'], 'and it keeps the tags that decide its verdict');
 });
 
 // The text a review is holding is matched by its normalised key, so a link carrying the
@@ -573,11 +590,11 @@ test('a text arriving whole is judged by what the review was holding', () => {
 
   assert.equal(D.adopt(edited, corrected, 'shared', { photo: true }).kind, 'photoPending', 'a marked link carrying it');
   assert.equal(D.adopt(edited, corrected, 'example').kind, 'photoPending', 'an example carrying it');
-  assert.equal(
-    D.adopt(edited, corrected, 'barcode', { product: { name: 'X', labels: [], additives: [], tags: [] } }).kind,
-    'photoPending',
-    'a barcode answer carrying it',
-  );
+  // A barcode answer carrying the same words is still the database's answer, not the
+  // review's text: it is checked, with its product data, rather than sent back to review.
+  const answer = D.adopt(edited, corrected, 'barcode', { product: { name: 'X', labels: [], additives: [], tags: ['en:pork-gelatin'] } });
+  assert.equal(answer.kind, 'barcode', 'a barcode answer carrying the review text');
+  assert.deepEqual(answer.product.tags, ['en:pork-gelatin'], 'keeps its product data');
 });
 
 // Every way a review can end has to remember the correction it was holding, and the

@@ -529,6 +529,8 @@
       notice = null;
     }
     draft = next;
+    // A new state is the thing the next result will belong to, so the panel may show again.
+    requestHidResult = false;
     remember(draft.kind === 'photoPending' ? { text: draft.text, shown: draft.shown } : null);
     if (draft.kind === 'photoPending' || draft.kind === 'photoConfirmed') {
       if (!quiet) scheduleSettle();
@@ -625,6 +627,11 @@
     activeRequest = null;
   }
 
+  // A result belongs to the text it was computed for. While a request is out, and if it
+  // fails, the panel must show nothing: the reader is looking at a new barcode or a new
+  // photo, and an old verdict under it is a verdict for something else.
+  let requestHidResult = false;
+
   function startRequest(kind) {
     // A settle that is already scheduled would land inside this request, move the draft
     // and make the request stale before its answer arrives, which drops the answer and
@@ -633,6 +640,9 @@
     // Whatever the last request was saying belongs to the last request.
     notice = null;
     renderNotice();
+    // And whatever the panel was showing belongs to the text it was computed for.
+    requestHidResult = true;
+    render();
     requestSeq += 1;
     activeRequest = { id: requestSeq, kind, epoch: draft.epoch };
     return activeRequest;
@@ -677,6 +687,7 @@
   function currentResult() {
     // A photo waiting for confirmation gets no verdict, and no checker call: a
     // misread word could turn a forbidden ingredient into "nothing found".
+    if (requestHidResult) return null;
     if (!mayCheck()) return null;
     // Nothing can be checked until the rules have arrived.
     if (!oh) return null;

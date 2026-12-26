@@ -338,7 +338,11 @@
     // else, a link, a barcode answer, a paste or a keystroke, keeps the containment
     // test, because that is text arriving in a form the reader may not recognise.
     const example = kind === 'example';
-    if (remembers(state, value, { exactOnly: example, box: true })) {
+    // A barcode answer is Open Food Facts' own text, not a photo's coming back, and its
+    // product data is the evidence that decides the verdict: putting it through the review
+    // would drop the tags that make a haram product haram.
+    const barcode = kind === 'barcode';
+    if (!barcode && remembers(state, value, { exactOnly: example, box: true })) {
       return commit(state, { text: value, kind: 'photoPending', photo: true });
     }
     // A review can end by being replaced rather than discarded, and the transition
