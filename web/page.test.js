@@ -1445,7 +1445,11 @@ test('a photo that reads nothing or fails does not leave the previous verdict on
   assert.equal(p.state().verdict, null, 'an empty read leaves no verdict on screen');
   assert.equal(p.state().text, 'water, sugar, salt', 'and the box keeps the text it had');
 
-  // A read that throws: the same rule, by the other door.
+  // A read that throws: the same rule, by the other door. The verdict is put back on
+  // screen first, so the failure has a visible one to remove.
+  p.typeText('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the text is checked again');
   ocr.state.rejects = true;
   await p.photo();
   await tick();
@@ -1457,7 +1461,8 @@ test('a photo that reads nothing or fails does not leave the previous verdict on
 // looking at comes back: the photo was thrown away, and no new text arrived to take the
 // panel's place.
 test('declining to replace the text brings the old verdict back', async () => {
-  const p = await open({ photoText: 'sugar, salt' });
+  // The photo would give a different verdict, so a wrong one coming back would show.
+  const p = await open({ photoText: 'pork gelatin' });
 
   p.type('water, sugar, salt');
   await tick();
@@ -1470,7 +1475,181 @@ test('declining to replace the text brings the old verdict back', async () => {
 
   assert.equal(p.state().text, 'water, sugar, salt', 'the text the reader kept is still there');
   assert.equal(p.state().review, false, 'and no photo text was put under review');
-  assert.ok(p.state().verdict, 'the verdict for the kept text is visible again');
+  assert.ok(p.state().verdict, 'a verdict is visible again');
+  assert.equal(p.state().verdict[1], 'no_forbidden', 'and it is the kept text own verdict');
+});
+
+// A hash that carries no text ends whatever was running: the answer to a lookup started
+// on the page the reader left must not land on the page they went back to, and the panel
+// goes back to the visibility it had before that lookup started.
+test('going back to a URL with no fragment does not let a late answer land on it', async () => {
+  let release = null;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const p = await open({
+    hash: '#text=' + encodeURIComponent('water, sugar, salt'),
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : pending),
+  });
+
+  await tick();
+  assert.ok(p.state().verdict, 'the shared text is checked');
+  const textBefore = p.state().text;
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  assert.equal(p.state().verdict, null, 'the lookup hid the verdict');
+
+  p.win.location.hash = '';
+  fire(p.win, 'hashchange');
+  await tick();
+
+  release({ json: async () => ({ status: 1, product: {
+    product_name: 'Late Product', ingredients_text: 'pork gelatin', labels_tags: [], additives_tags: [],
+    ingredients_tags: ['en:pork-gelatin'] } }) });
+  await tick();
+  await tick();
+
+  assert.equal(p.state().text, textBefore, 'the late answer did not replace the text');
+  assert.ok(!/Late Product/.test(p.$('out').innerHTML || ''), 'and did not commit over the page');
+  assert.ok(p.state().verdict, 'the panel is back to the visibility it had before the lookup');
+});
+
+// A section link is the same page, so a lookup running there is still the reader's: it
+// must land, and the panel must stay hidden until it does.
+test('a section link does not drop a lookup that is still running', async () => {
+  let release = null;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const p = await open({
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : pending),
+  });
+
+  p.type('water, sugar, salt');
+  await tick();
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  assert.equal(p.state().verdict, null, 'the lookup hid the verdict');
+
+  p.win.location.hash = '#contribute';
+  fire(p.win, 'hashchange');
+  await tick();
+  assert.equal(p.state().verdict, null, 'the section link does not put the old verdict back');
+
+  release({ json: async () => ({ status: 1, product: {
+    product_name: 'Late Product', ingredients_text: 'water, sugar, salt', labels_tags: [], additives_tags: [],
+    ingredients_tags: [] } }) });
+  await tick();
+  await tick();
+
+  assert.ok(/Late Product/.test(p.$('out').innerHTML || ''), 'and the answer still lands');
+});
+
+// A section link is not a link with nothing in it: with an empty editor the anchor the
+// reader asked for stays in the address bar.
+test('a section link with an empty editor keeps the anchor', async () => {
+  const p = await open();
+  assert.equal(p.$('ing').value, '', 'the editor is empty');
+
+  p.win.location.hash = '#contribute';
+  fire(p.win, 'hashchange');
+  await tick();
+
+  assert.equal(p.win.location.hash, '#contribute', 'the anchor stays');
+});
+
+// Settling must not undo the navigation: the address the reader went back to stands,
+// rather than being rewritten to the fragment they left.
+test('going back to a bare URL leaves the address bar bare', async () => {
+  let release = null;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const p = await open({
+    hash: '#text=' + encodeURIComponent('water, sugar, salt'),
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : pending),
+  });
+
+  await tick();
+  assert.ok(p.state().verdict, 'the shared text is checked');
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+
+  p.win.location.hash = '';
+  fire(p.win, 'hashchange');
+  await tick();
+
+  assert.equal(p.win.location.hash, '', 'the address bar is left bare');
+  assert.ok(p.state().verdict, 'and the verdict is visible again');
+
+  release({ json: async () => ({ status: 0 }) });
+  await tick();
+  await tick();
+});
+
+// The status line belongs to the page the reader left even when nothing is running: a
+// lookup that already failed has no active request, and its line must still go.
+test('a failed lookup leaves no notice behind when the reader goes back to a bare URL', async () => {
+  const p = await open({
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : Promise.resolve({ json: async () => ({ status: 0 }) })),
+  });
+
+  p.type('water, sugar, salt');
+  await tick();
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  await tick();
+  assert.ok(/not found/i.test(p.$('photo-status').textContent || ''), 'the failure line is showing');
+
+  p.win.location.hash = '';
+  fire(p.win, 'hashchange');
+  await tick();
+
+  assert.equal(p.$('photo-status').textContent, '', 'and it is gone once the reader has left');
+});
+
+// The name field belongs to the panel: once the panel is gone, an edited name is not
+// still "dirty", so the next product gets its suggestion instead of a blank field.
+test('a name typed before the box was cleared does not blank the next product name', async () => {
+  let which = 0;
+  const products = [
+    { product_name: 'Spring Water', ingredients_text: 'water, sugar, salt' },
+    { product_name: 'Gummy Bears', ingredients_text: 'glucose syrup, gelatin' },
+  ];
+  const p = await open({
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : Promise.resolve({ json: async () => ({ status: 1, product: Object.assign({
+        labels_tags: [], additives_tags: [], ingredients_tags: [] }, products[which++]) }) })),
+  });
+
+  p.$('ean').value = '1111111111111';
+  p.click('go');
+  await tick();
+  await tick();
+  assert.equal(p.$('tc-name').value, 'Spring Water', 'the first product suggests its name');
+
+  const name = p.$('tc-name');
+  name.value = 'My own name';
+  fire(name, 'input');
+  assert.equal(p.state().panel, true);
+  p.rawInput('');
+  await tick();
+  assert.equal(p.state().panel, false, 'the panel goes with the text');
+
+  // The next text arrives as typing, which is the path that does not reset the flag
+  // for the reader, and it still gets a suggestion.
+  p.typeText('pork gelatin, sugar, water');
+  await tick();
+  assert.equal(p.$('tc-name').value, 'pork gelatin, sugar, water', 'the next text suggests its name');
 });
 
 // Declining puts back the visibility the reader had before the photo, and nothing more:

@@ -424,6 +424,9 @@
     $('tc-panel').hidden = true;
     $('tc-name').value = '';
     $('tc-expect').value = '';
+    // The name goes with the panel, so the reader is no longer holding an edited one:
+    // the next product gets its suggestion instead of a blank field.
+    nameDirty = false;
     // The link carries the text, so it goes with the panel.
     $('tc-report').href = ISSUE_BASE_URL;
     clearCopyFeedback();
@@ -1234,15 +1237,52 @@
     }
   });
 
+  // A hash change that replaces the text ends whatever was running. The reader has gone
+  // to a page that holds something else, so an answer still in flight belongs to the page
+  // they left: it must not land on this one, and the panel goes back to the visibility it
+  // had when that request started rather than staying hidden with a notice for a lookup
+  // nobody is waiting for any more.
+  function settleStrandedRequest(nextHash) {
+    // Only the abandon-and-restore part needs a live request. The status line belongs to
+    // the page the reader left whether or not anything is still running: a lookup that
+    // already failed has no active request, and its "not found" would otherwise stay on
+    // screen on a page it does not describe.
+    const request = activeRequest;
+    if (request) {
+      abandonRequest();
+      requestHidResult = request.wasHidResult;
+    }
+    notice = null;
+    renderNotice();
+    render();
+    // Rendering a shared draft writes its text into the address bar, which would put back
+    // the fragment the reader has just left. The address they navigated to stands.
+    if (typeof nextHash === 'string' && location.hash !== nextHash) {
+      history.replaceState(null, '', location.pathname + location.search + nextHash);
+    }
+  }
+
   window.addEventListener('hashchange', () => {
     const shared = parseHash();
-    if (!shared) return;
+    if (!shared) {
+      // A bare URL is a page that holds no text, so a lookup started on the page the
+      // reader left cannot land here. A section link is the same page, with the same text
+      // and the same request still the reader's, so nothing is settled for it.
+      if (!location.hash || location.hash === '#') settleStrandedRequest(location.hash);
+      return;
+    }
     if (shared.broken) {
+      settleStrandedRequest(location.hash);
       stripHash();
       return;
     }
     if (shared.text === null) {
-      if (draft.kind === 'photoPending' || !draft.text.trim()) stripHash();
+      // Only a text link that holds nothing replaces the text. A section link carries no
+      // text either, but it is the same page with the same request still running, and the
+      // anchor the reader asked for is not a link with nothing in it: it stays.
+      const textLink = /(^|[#&])text(=|&|$)/.test(location.hash);
+      if (textLink) settleStrandedRequest(location.hash);
+      if (textLink && (draft.kind === 'photoPending' || !draft.text.trim())) stripHash();
       return;
     }
     // Back onto a link that holds the text still waiting to be confirmed: the
