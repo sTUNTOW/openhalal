@@ -1555,6 +1555,42 @@ test('a line from the end of a long photo text is not checkable after a discard'
   assert.equal(p.state().checks, before, 'and the checker is still not called');
 });
 
+// The documented bound, not a regression: recognition starts at eight characters, so a
+// shorter fragment typed back after a discard is typed text and is checked as such.
+test('policy: a fragment under eight characters typed after a discard is checked as typed', async () => {
+  const p = await open({ photoText: 'sugar, salt' });
+  await p.photo();
+  assert.equal(p.state().review, true, 'the photo is in review');
+  p.click('photo-cancel');
+  assert.equal(p.state().review, false, 'and then discarded');
+
+  p.typeText('salt');
+  await tick();
+  assert.equal(p.state().review, false, 'no confirmation is asked for it');
+  assert.ok(p.state().verdict, 'and the four-letter fragment is checked');
+});
+
+// The documented bound, not a regression: a long text is remembered at its two ends, so
+// a phrase from its middle is typed text when it comes back and is checked as such.
+test('policy: a phrase from the middle of a long discarded label is checked as typed', async () => {
+  const head = 'sucre, sirop de glucose, gelatine de porc, arome naturel de rhum, ';
+  const middle = 'conservateur: sorbate de potassium, colorant caramel ordinaire';
+  const long = head.repeat(20) + middle + head.repeat(20);
+  assert.ok(long.indexOf(middle) > 400, 'the phrase sits past the first 400 characters');
+  assert.ok(long.length - long.indexOf(middle) - middle.length > 400, 'and before the last 400');
+
+  const p = await open({ photoText: long });
+  await p.photo();
+  assert.equal(p.state().review, true, 'the photo is in review');
+  p.click('photo-cancel');
+  assert.equal(p.state().review, false, 'and then discarded');
+
+  p.typeText(middle);
+  await tick();
+  assert.equal(p.state().review, false, 'no confirmation is asked for it');
+  assert.ok(p.state().verdict, 'and the phrase from the middle is checked');
+});
+
 // The marker in a link is advisory: it says a photo produced the text, and it
 // cannot override what the page already knows about that exact text.
 test('a link marked as a confirmed photo cannot check the text it says was discarded', async () => {
