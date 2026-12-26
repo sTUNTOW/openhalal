@@ -22,6 +22,7 @@ swift/.build/
 swift/Sources/OpenHalal/Resources/rules.json
 extension/engine.js
 extension/rules.json
+web/ocr/
 
 rust/rules.json
 rust/target/

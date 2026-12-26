@@ -61,6 +61,21 @@ two-letter words (the slowest shape for patterns with many alternatives) and of 
 of three scans). A separate three-second timeout stops a stuck worker. CI runs
 the same check with Python 3.13 and Node.js 22.
 
+### The web demo
+
+`web/index.html` is the demo GitHub Pages serves. Its photo input uses Tesseract.js,
+and those files are several megabytes each, so they are not in git: they are pinned
+with their sha256 in `web/ocr-assets.json` and downloaded on demand.
+
+```bash
+python3 scripts/fetch_ocr_assets.py          # download them into web/ocr/, hash-checked
+python3 scripts/fetch_ocr_assets.py --check  # verify a copy you already have
+node --test web/*.test.js                    # the demo's own tests
+```
+
+Without those files the demo still works for typing and barcodes; the photo button
+says they are missing.
+
 ## Code changes
 
 - Python lives in `python/openhalal/`, JavaScript in `js/engine.js`, Dart in `dart/`. Keep them in step: a change to one needs the same change to the others.
