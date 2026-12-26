@@ -1398,6 +1398,81 @@ test('the old verdict stays hidden when a barcode lookup cannot be reached', asy
   assert.equal(p.state().verdict, null, 'the old verdict is not left standing');
 });
 
+// The hiding is about the text the panel was computed for, not about the panel staying
+// empty forever: a re-render for another reason must not put the hidden verdict back.
+// Changing the interface language re-renders every line, so it is the shortest way to
+// ask the page to draw itself again after a lookup failed.
+test('a language change does not bring a hidden verdict back after a failed lookup', async () => {
+  const p = await open({
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : Promise.reject(new Error('offline'))),
+  });
+
+  p.type('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the typed text is checked');
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  await tick();
+  assert.equal(p.state().verdict, null, 'the failed lookup hid the old verdict');
+
+  const lang = p.$('lang');
+  lang.value = 'fr';
+  fire(lang, 'change');
+  await tick();
+  assert.equal(p.state().verdict, null, 'and the re-render does not draw it again');
+  assert.equal(p.$('out').innerHTML, '', 'the result panel is still empty');
+});
+
+// A photo that fails, or that reads nothing, is a request that ends without a new state.
+// The verdict that was on screen belongs to the text that is still in the box, but the
+// reader is looking at a photo, so it must not be shown for the read that failed.
+test('a photo that reads nothing or fails does not leave the previous verdict on screen', async () => {
+  const ocr = makeOcr('');
+  const p = await open({ ocr: ocr });
+
+  p.type('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the typed text is checked');
+
+  // A blank photo: the reader finds no text at all.
+  await p.photo();
+  await tick();
+  await tick();
+  assert.equal(p.state().verdict, null, 'an empty read leaves no verdict on screen');
+  assert.equal(p.state().text, 'water, sugar, salt', 'and the box keeps the text it had');
+
+  // A read that throws: the same rule, by the other door.
+  ocr.state.rejects = true;
+  await p.photo();
+  await tick();
+  await tick();
+  assert.equal(p.state().verdict, null, 'a failed read leaves no verdict on screen either');
+});
+
+// Declining the replace question means "keep what I had", so the verdict the reader was
+// looking at comes back: the photo was thrown away, and no new text arrived to take the
+// panel's place.
+test('declining to replace the text brings the old verdict back', async () => {
+  const p = await open({ photoText: 'sugar, salt' });
+
+  p.type('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the typed text is checked');
+
+  p.win.confirm = () => false;
+  await p.photo();
+  await tick();
+  await tick();
+
+  assert.equal(p.state().text, 'water, sugar, salt', 'the text the reader kept is still there');
+  assert.equal(p.state().review, false, 'and no photo text was put under review');
+  assert.ok(p.state().verdict, 'the verdict for the kept text is visible again');
+});
+
 // The maintainer's second blocking case: a barcode answer whose text happens to match a
 // discarded photo's text must keep the product data that decides its verdict.
 test('a barcode answer keeps the tags that make its verdict', async () => {

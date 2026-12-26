@@ -335,12 +335,14 @@
     // An example is the page's own text, chosen by the reader and visible in the box
     // before anything happens to it, so it is matched exactly and not by containment:
     // checking it cannot show anything the reader did not just look at. Everything
-    // else, a link, a barcode answer, a paste or a keystroke, keeps the containment
-    // test, because that is text arriving in a form the reader may not recognise.
+    // else the reader did not choose, a link, a paste or a keystroke, keeps the
+    // containment test, because that is text arriving in a form the reader may not
+    // recognise.
     const example = kind === 'example';
-    // A barcode answer is Open Food Facts' own text, not a photo's coming back, and its
-    // product data is the evidence that decides the verdict: putting it through the review
-    // would drop the tags that make a haram product haram.
+    // A barcode answer is not on that list at all: it is Open Food Facts' own text, not
+    // a photo's coming back, so the memory is not consulted for it and it is never sent
+    // to the review. Its product data is the evidence that decides the verdict, and the
+    // review would drop the tags that make a haram product haram.
     const barcode = kind === 'barcode';
     if (!barcode && remembers(state, value, { exactOnly: example, box: true })) {
       return commit(state, { text: value, kind: 'photoPending', photo: true });

@@ -1005,7 +1005,12 @@
     // Replacing text the reader typed is their call. Replacing a photo's text
     // with another photo is not a question worth asking twice.
     if (draft.text.trim() && draft.kind !== 'photoPending' && !window.confirm((photoWords() || {}).replace)) {
+      // Declining means keeping what the box already held, so the verdict that was on
+      // screen for it belongs back on screen: the read was thrown away, and nothing new
+      // arrived to take its place.
+      requestHidResult = false;
       finishRequest(request);
+      render();
       return;
     }
     finishRequest(request);
