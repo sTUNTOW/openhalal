@@ -640,11 +640,15 @@
     // Whatever the last request was saying belongs to the last request.
     notice = null;
     renderNotice();
-    // And whatever the panel was showing belongs to the text it was computed for.
+    // And whatever the panel was showing belongs to the text it was computed for. What
+    // the panel was showing before this request is kept on it, so a request that is
+    // thrown away can put back exactly the visibility the reader had rather than
+    // forcing a verdict on screen that an earlier failure had hidden.
+    const wasHidResult = requestHidResult;
     requestHidResult = true;
     render();
     requestSeq += 1;
-    activeRequest = { id: requestSeq, kind, epoch: draft.epoch };
+    activeRequest = { id: requestSeq, kind, epoch: draft.epoch, wasHidResult: wasHidResult };
     return activeRequest;
   }
 
@@ -1005,10 +1009,10 @@
     // Replacing text the reader typed is their call. Replacing a photo's text
     // with another photo is not a question worth asking twice.
     if (draft.text.trim() && draft.kind !== 'photoPending' && !window.confirm((photoWords() || {}).replace)) {
-      // Declining means keeping what the box already held, so the verdict that was on
-      // screen for it belongs back on screen: the read was thrown away, and nothing new
-      // arrived to take its place.
-      requestHidResult = false;
+      // Declining means keeping what the box already held, so the panel goes back to the
+      // visibility it had before the photo was chosen: the verdict that was on screen
+      // returns, and a panel an earlier failed lookup had already hidden stays hidden.
+      requestHidResult = request.wasHidResult;
       finishRequest(request);
       render();
       return;

@@ -1473,6 +1473,36 @@ test('declining to replace the text brings the old verdict back', async () => {
   assert.ok(p.state().verdict, 'the verdict for the kept text is visible again');
 });
 
+// Declining puts back the visibility the reader had before the photo, and nothing more:
+// a panel an earlier failed lookup had already hidden must not come back on the way out.
+test('declining to replace does not bring back a verdict a failed lookup hid', async () => {
+  const p = await open({
+    photoText: 'sugar, salt',
+    fetch: (url) => (String(url).includes('rules.json')
+      ? Promise.resolve({ json: async () => RULES })
+      : Promise.reject(new Error('offline'))),
+  });
+
+  p.type('water, sugar, salt');
+  await tick();
+  assert.ok(p.state().verdict, 'the typed text is checked');
+
+  p.$('ean').value = '3017620422003';
+  p.click('go');
+  await tick();
+  await tick();
+  assert.equal(p.state().verdict, null, 'the failed lookup hid the verdict');
+
+  p.win.confirm = () => false;
+  await p.photo();
+  await tick();
+  await tick();
+
+  assert.equal(p.state().text, 'water, sugar, salt', 'the text the reader kept is still there');
+  assert.equal(p.state().review, false, 'and no photo text was put under review');
+  assert.equal(p.state().verdict, null, 'and the hidden verdict stays hidden');
+});
+
 // The maintainer's second blocking case: a barcode answer whose text happens to match a
 // discarded photo's text must keep the product data that decides its verdict.
 test('a barcode answer keeps the tags that make its verdict', async () => {
