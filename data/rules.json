@@ -26,7 +26,8 @@
       "explanation": {
         "en": "Pork collagen casing: forbidden.",
         "fr": "Boyau de collagene de porc : interdit.",
-        "hi": "सूअर के कोलेजन से बना सॉसेज का आवरण (केसिंग): हराम।"
+        "hi": "सूअर के कोलेजन से बना सॉसेज का आवरण (केसिंग): हराम।",
+        "ur": "سور کے کولیجن سے بنا ساسیج کا خول: حرام ہے۔"
       }
     },
     {
@@ -78,7 +79,8 @@
         "fr": "Porc (Kassler, Wammerl, couenne, grattons, Leberkäse) : interdit.",
         "so": "Hilib ama baruur doofaar.",
         "ps": "د خوګ غوښه یا غوړ.",
-        "hi": "सूअर का मांस (Kassler, Wammerl, छिलका, क्रैकलिंग, Leberkäse): हराम।"
+        "hi": "सूअर का मांस (Kassler, Wammerl, छिलका, क्रैकलिंग, Leberkäse): हराम।",
+        "ur": "سور (Kassler، Wammerl، کھال، کریکلنگز، Leberkäse): حرام ہے۔"
       }
     },
     {
@@ -90,7 +92,8 @@
         "fr": "Le hachis half-om-half est moitié bœuf, moitié porc : interdit.",
         "so": "Hilib ama baruur doofaar.",
         "ps": "د خوګ غوښه یا غوړ.",
-        "hi": "Half-om-half कीमा आधा गोमांस और आधा सूअर का होता है: हराम।"
+        "hi": "Half-om-half कीमा आधा गोमांस और आधा सूअर का होता है: हराम।",
+        "ur": "Half-om-half قیمہ آدھا گائے کا اور آدھا سور کا ہوتا ہے: حرام ہے۔"
       }
     },
     {
@@ -102,7 +105,8 @@
         "fr": "Viande ou graisse de porc (finnois sika, sianliha, kinkku, pekoni, silava, laardi).",
         "so": "Hilib ama baruur doofaar.",
         "ps": "د خوګ غوښه یا غوړ.",
-        "hi": "सूअर का मांस या चर्बी (फ़िनिश sika, sianliha, kinkku, pekoni, silava, laardi)।"
+        "hi": "सूअर का मांस या चर्बी (फ़िनिश sika, sianliha, kinkku, pekoni, silava, laardi)।",
+        "ur": "سور کا گوشت یا چربی (فننش: sika، sianliha، kinkku، pekoni، silava، laardi)۔"
       }
     },
     {
@@ -114,7 +118,8 @@
         "fr": "Charcuterie de porc (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, ciccioli = grattons de porc, sugna = saindoux) : interdite.",
         "so": "Hilib ama baruur doofaar.",
         "ps": "د خوګ غوښه یا غوړ.",
-        "hi": "सूअर के मांस से बने उत्पाद (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, ciccioli = सूअर की तली हुई चर्बी, sugna = लार्ड): हराम।"
+        "hi": "सूअर के मांस से बने उत्पाद (andouille, rosette de Lyon, grattons, rillons, lonza, salamino, ciauscolo, cacciatorini, ventricina, ciccioli = सूअर की तली हुई चर्बी, sugna = लार्ड): हराम।",
+        "ur": "سور کے گوشت سے بنی مصنوعات (andouille، rosette de Lyon، grattons، rillons، lonza، salamino، ciauscolo، cacciatorini، ventricina، ciccioli = سور کی کریکلنگز، sugna = سور کی چربی): حرام ہیں۔"
       }
     },
     {
@@ -163,7 +168,8 @@
         "en": "Pork charcuterie (salami, pepperoni, jamón, pancetta, prosciutto, chorizo).",
         "fr": "Charcuterie de porc (salami, pepperoni, jamón, pancetta, prosciutto, chorizo).",
         "ko": "돼지고기 가공육(살라미, 페퍼로니, 하몽, 판체타, 프로슈토, 초리조).",
-        "hi": "सूअर के मांस से बने उत्पाद (सलामी, पेपरोनी, जामोन, पैनचेटा, प्रोशुतो, चोरिज़ो)।"
+        "hi": "सूअर के मांस से बने उत्पाद (सलामी, पेपरोनी, जामोन, पैनचेटा, प्रोशुतो, चोरिज़ो)।",
+        "ur": "سور کے گوشت سے بنی مصنوعات (سلامی، پیپرونی، jamón، pancetta، prosciutto، chorizo)۔"
       }
     },
     {
@@ -187,7 +193,8 @@
         "en": "Pork meat or fat (Tagalog: baboy, mantika ng baboy, taba ng baboy).",
         "fr": "Viande ou graisse de porc (tagalog : baboy, mantika ng baboy, taba ng baboy).",
         "so": "Hilib ama baruur doofaar (Tagalog: baboy).",
-        "tl": "Karne o taba ng baboy: ipinagbabawal."
+        "tl": "Karne o taba ng baboy: ipinagbabawal.",
+        "ur": "سور کا گوشت یا چربی (ٹیگالوگ: baboy، mantika ng baboy، taba ng baboy)۔"
       }
     },
     {
@@ -473,7 +480,8 @@
       "explanation": {
         "en": "Root beer, birch beer or ginger beer: usually a soft drink, but some are brewed or sold as alcoholic drinks, and the label does not say non-alcoholic. Check the alcohol content.",
         "fr": "Root beer, birch beer ou ginger beer : en général un soda, mais certaines sont fermentées ou vendues comme boissons alcoolisées, et l’étiquette ne dit pas sans alcool. Vérifiez le taux d’alcool.",
-        "hi": "रूट बीयर, बर्च बीयर या जिंजर बीयर: आमतौर पर सॉफ्ट ड्रिंक होती है, लेकिन कुछ बीयर की तरह बनाई जाती हैं या मादक पेय के रूप में बेची जाती हैं, और लेबल पर नॉन-अल्कोहलिक नहीं लिखा है। अल्कोहल की मात्रा जाँचें।"
+        "hi": "रूट बीयर, बर्च बीयर या जिंजर बीयर: आमतौर पर सॉफ्ट ड्रिंक होती है, लेकिन कुछ बीयर की तरह बनाई जाती हैं या मादक पेय के रूप में बेची जाती हैं, और लेबल पर नॉन-अल्कोहलिक नहीं लिखा है। अल्कोहल की मात्रा जाँचें।",
+        "ur": "روٹ بیئر، برچ بیئر یا جنجر بیئر: عام طور پر یہ سافٹ ڈرنک ہوتی ہے، لیکن کچھ اقسام خمیر سے تیار کی جاتی ہیں یا الکحل والے مشروب کے طور پر فروخت ہوتی ہیں، اور لیبل پر یہ نہیں لکھا کہ یہ الکحل سے پاک ہے۔ الکحل کی مقدار چیک کریں۔"
       }
     },
     {
@@ -546,7 +554,8 @@
         "en": "Contains an alcoholic drink (Tagalog: alak, serbesa, lambanog, tuba) used as an ingredient: forbidden by consensus.",
         "fr": "Contient une boisson alcoolisée (tagalog : alak, serbesa, lambanog, tuba) utilisée comme ingrédient : interdit par consensus.",
         "so": "Waxaa ku jira cabitaan khamri ah (Tagalog: alak, serbesa, lambanog, tuba) oo loo isticmaalay maaddo: waa xaaraan iyadoo la isku raacsan yahay.",
-        "tl": "May sangkap na inuming nakalalasing (alak, serbesa, lambanog, tuba): ipinagbabawal ayon sa pagkakaisa ng mga iskolar."
+        "tl": "May sangkap na inuming nakalalasing (alak, serbesa, lambanog, tuba): ipinagbabawal ayon sa pagkakaisa ng mga iskolar.",
+        "ur": "اس میں الکحل والا مشروب (ٹیگالوگ: alak، serbesa، lambanog، tuba) بطور جزو استعمال ہوا ہے: اس کے حرام ہونے پر اجماع ہے۔"
       }
     },
     {
@@ -569,7 +578,8 @@
         "en": "Contains beer used as an ingredient: forbidden by consensus.",
         "fr": "Contient de la bière utilisée comme ingrédient : interdit par consensus.",
         "so": "Waxaa ku jira biir oo loo isticmaalay maaddo: waa xaaraan iyadoo la isku raacsan yahay.",
-        "hi": "बीयर एक घटक के रूप में है: सर्वसम्मति से हराम।"
+        "hi": "बीयर एक घटक के रूप में है: सर्वसम्मति से हराम।",
+        "ur": "اس میں بیئر بطور جزو استعمال ہوئی ہے: اس کے حرام ہونے پر اجماع ہے۔"
       }
     },
     {
@@ -579,7 +589,8 @@
       "explanation": {
         "en": "Contains an intoxicating alcoholic drink: forbidden by consensus.",
         "bn": "মদ বা নেশাজাতীয় পানীয়: খাদ্য উপাদান হিসেবে হারাম।",
-        "hi": "नशीला मादक पेय है: सर्वसम्मति से हराम।"
+        "hi": "नशीला मादक पेय है: सर्वसम्मति से हराम।",
+        "ur": "اس میں نشہ آور الکحل والا مشروب ہے: اس کے حرام ہونے پر اجماع ہے۔"
       }
     },
     {
@@ -726,7 +737,8 @@
         "en": "Contains an alcoholic drink (soju, cooking rice wine) used as an ingredient: forbidden by consensus.",
         "fr": "Contient une boisson alcoolisée (soju, saké de cuisine) utilisée comme ingrédient : interdit par consensus.",
         "ko": "술(소주, 요리청주)을 원재료로 사용함: 만장일치로 금지됩니다.",
-        "hi": "शराब (सोजू, खाना पकाने वाली राइस वाइन) एक घटक के रूप में है: सर्वसम्मति से हराम।"
+        "hi": "शराब (सोजू, खाना पकाने वाली राइस वाइन) एक घटक के रूप में है: सर्वसम्मति से हराम।",
+        "ur": "اس میں الکحل والا مشروب (سوجو، کھانا پکانے والی چاول کی وائن) بطور جزو استعمال ہوا ہے: اس کے حرام ہونے پر اجماع ہے۔"
       }
     },
     {
@@ -1127,7 +1139,8 @@
         "fr": "Arôme d’alcool : peut contenir de l’alcool.",
         "so": "Dhadhan khamri: waxaa laga yaabaa inuu aalkolo ku jiro.",
         "ps": "الکولي خوښبوون: ممکن الکول ولري.",
-        "hi": "अल्कोहल वाला फ्लेवर: इसमें अल्कोहल हो सकता है।"
+        "hi": "अल्कोहल वाला फ्लेवर: इसमें अल्कोहल हो सकता है।",
+        "ur": "الکحل فلیورنگ: اس میں الکحل ہو سکتا ہے۔"
       }
     },
     {
@@ -1149,7 +1162,8 @@
       "explanation": {
         "en": "Contains pork or lard (Chinese label).",
         "zh": "含有猪肉或猪油。",
-        "hi": "सूअर का मांस या लार्ड है (चीनी लेबल)।"
+        "hi": "सूअर का मांस या लार्ड है (चीनी लेबल)।",
+        "ur": "اس میں سور کا گوشت یا چربی ہے (چینی لیبل)۔"
       }
     },
     {
@@ -1194,7 +1208,8 @@
       "explanation": {
         "en": "Contains an alcoholic drink (Chinese: wine, beer, cooking wine).",
         "zh": "含有酒精饮料（中文：葡萄酒、啤酒、料酒）。",
-        "hi": "शराब है (चीनी लेबल: वाइन, बीयर, खाना पकाने वाली शराब)।"
+        "hi": "शराब है (चीनी लेबल: वाइन, बीयर, खाना पकाने वाली शराब)।",
+        "ur": "اس میں الکحل والا مشروب ہے (چینی: وائن، بیئر، کھانا پکانے والی وائن)۔"
       }
     },
     {
@@ -1206,7 +1221,8 @@
         "fr": "Contient une boisson alcoolisée (un mot chinois ou japonais finissant par 酒 : alcool de riz, de fruits, de fleurs ou de céréales) utilisée comme ingrédient : interdit par consensus.",
         "ja": "「〜酒」（果実酒、日本酒、穀物酒など）を原材料として含みます：全学者一致で禁止です。",
         "zh": "含有以“酒”结尾的酒类（米酒、果酒、花酒、粮食酒等）：一致认为禁止。",
-        "hi": "शराब (चीनी या जापानी शब्द जो 酒 पर खत्म होता है: चावल, फल, फूल या अनाज की शराब) एक घटक के रूप में है: सर्वसम्मति से हराम।"
+        "hi": "शराब (चीनी या जापानी शब्द जो 酒 पर खत्म होता है: चावल, फल, फूल या अनाज की शराब) एक घटक के रूप में है: सर्वसम्मति से हराम।",
+        "ur": "اس میں الکحل والا مشروب (چینی یا جاپانی لفظ جو 酒 پر ختم ہوتا ہے: چاول، پھل، پھول یا اناج کی شراب) بطور جزو استعمال ہوا ہے: اس کے حرام ہونے پر اجماع ہے۔"
       }
     },
     {
