@@ -72,7 +72,10 @@ class Reason:
     level: str  # "haram" or "doubtful"
     found: str  # the words found in the list
     rule: str  # rule id in rules.json
-    explanation: dict  # {"en": ..., "fr": ...}
+    explanation: dict
+    topic: str | None = None
+    original_level: str | None = None
+    profile_value: str | None = None
 
     def text(self, lang: str = "en") -> str:
         return self.explanation.get(lang) or self.explanation["en"]
@@ -92,7 +95,13 @@ class Result:
         return {
             "verdict": self.verdict,
             "certified": self.certified,
-            "reasons": [{"level": r.level, "found": r.found, "rule": r.rule, "explanation": r.text(lang)} for r in self.reasons],
+            "reasons": [
+                {
+                    **{"level": r.level, "found": r.found, "rule": r.rule, "explanation": r.text(lang)},
+                    **({"topic": r.topic, "original_level": r.original_level, "profile_value": r.profile_value} if r.topic else {}),
+                }
+                for r in self.reasons
+            ],
         }
 
 
@@ -232,35 +241,58 @@ def _tag_code(tag) -> str:
     return str(tag).split(":", 1)[-1].strip().lower()
 
 
-def check(ingredients: str = "", labels=(), additives=(), tags=()) -> Result:
-    """Screen one product.
 
-    ingredients: the ingredient list as printed (any supported language).
-    labels: Open Food Facts label tags, e.g. ["en:halal"].
-    additives: additive tags, e.g. ["en:e471"].
-    tags: Open Food Facts normalized ingredient tags, e.g. ["en:pork-gelatin"].
-    """
+def check(ingredients: str = "", labels=(), additives=(), tags=(), profile=None) -> Result:
+    """Screen one product, optionally applying per-topic user settings."""
     named = _named_codes(ingredients or "")
     if named:
         additives = [a for a in additives if _tag_code(a) not in named]
         tags = [t for t in tags if _tag_code(t) not in named]
+
     reasons = _search(ingredients or "", list(additives))
     if tags:
         t = ", ".join(x.split(":", 1)[-1].replace("-", " ") for x in tags)
         for r in _search(t, []):
             if not any(y.rule == r.rule for y in reasons):
                 reasons.append(r)
+
     certified = any(l.lower() in _LABELS for l in labels)
     empty = not _BLANK.sub("", ingredients or "") and not additives and not tags
 
+    if profile is not None:
+        if not isinstance(profile, dict):
+            raise ValueError("profile must be a dictionary")
+
+        topics = RULES.get("topics", {})
+        for topic, value in profile.items():
+            if topic not in topics:
+                raise ValueError(f"Unknown topic: {topic}")
+            if value not in topics[topic]["values"]:
+                raise ValueError(f"Invalid value for topic {topic}: {value}")
+
+        overrides = {}
+        for topic, value in profile.items():
+            for rid in topics[topic]["rule_ids"]:
+                overrides[rid] = (topic, value)
+
+        updated = []
+        for r in reasons:
+            if r.rule in overrides:
+                topic, value = overrides[r.rule]
+                updated.append(Reason(value, r.found, r.rule, r.explanation, topic, r.level, value))
+            else:
+                updated.append(r)
+        reasons = updated
+
     haram = [r for r in reasons if r.level == "haram"]
     doubtful = [r for r in reasons if r.level == "doubtful"]
+
     if haram:
-        return Result("haram", haram + doubtful, certified)
+        return Result("haram", reasons if profile else haram + doubtful, certified)
     if certified:
-        return Result("halal_certified", doubtful, True)
+        return Result("halal_certified", reasons if profile else doubtful, True)
     if empty:
-        return Result("unknown", [], False)
+        return Result("unknown", reasons if profile else [], False)
     if doubtful:
-        return Result("doubtful", doubtful, False)
-    return Result("no_forbidden", [], False)
+        return Result("doubtful", reasons if profile else doubtful, False)
+    return Result("no_forbidden", reasons if profile else [], False)

@@ -5,6 +5,54 @@
     "haram": "Forbidden ingredient found.",
     "doubtful": "Origin unknown or scholars disagree: check the manufacturer or a certification."
   },
+  "topics": {
+    "carmine": {
+      "values": [
+        "allowed",
+        "doubtful",
+        "haram"
+      ],
+      "rule_ids": [
+        "carmine",
+        "carmine-cjk",
+        "carmine-ps",
+        "carmine-ar",
+        "carmine-hi"
+      ]
+    },
+    "shellfish": {
+      "values": [
+        "allowed",
+        "doubtful",
+        "haram"
+      ],
+      "rule_ids": []
+    },
+    "rennet": {
+      "values": [
+        "allowed",
+        "doubtful",
+        "haram"
+      ],
+      "rule_ids": [
+        "rennet",
+        "rennet-cjk",
+        "rennet-ps",
+        "rennet-ar",
+        "rennet-hi"
+      ]
+    },
+    "alcohol_in_flavourings": {
+      "values": [
+        "allowed",
+        "doubtful",
+        "haram"
+      ],
+      "rule_ids": [
+        "alcohol-flavouring"
+      ]
+    }
+  },
   "rules": [
     {
       "id": "pork-gelatin",
@@ -1080,7 +1128,7 @@
     {
       "id": "alcohol-flavouring",
       "level": "doubtful",
-      "pattern": "arome_alcool_\\w+",
+      "pattern": "arome[_ ]alcool[_ ]\\w+",
       "explanation": {
         "en": "Alcohol flavouring: may contain alcohol.",
         "fr": "Arôme d’alcool : peut contenir de l’alcool.",

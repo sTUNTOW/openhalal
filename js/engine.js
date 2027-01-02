@@ -155,7 +155,7 @@
     }
     const tagCode = (tag) => { const s = String(tag); return s.slice(s.indexOf(':') + 1).trim().toLowerCase(); };
 
-    function check(ingredients = '', { labels: lbl = [], additives = [], tags = [] } = {}) {
+    function check(ingredients = '', { labels: lbl = [], additives = [], tags = [], profile = null } = {}) {
       const named = namedCodes(ingredients || '');
       if (named.size) {
         additives = additives.filter((a) => !named.has(tagCode(a)));
@@ -170,13 +170,39 @@
       }
       const certified = lbl.some((l) => labels.has(String(l).toLowerCase()));
       const empty = !(ingredients || '').replace(BLANK, '') && !additives.length && !tags.length;
+      if (profile !== null) {
+        if (!profile || typeof profile !== 'object' || Array.isArray(profile)) {
+          throw new Error('profile must be an object');
+        }
+        const topics = RULES.topics || {};
+        const overrides = new Map();
+        for (const [topic, value] of Object.entries(profile)) {
+          if (!Object.prototype.hasOwnProperty.call(topics, topic)) throw new Error('Unknown topic: ' + topic);
+          if (!topics[topic].values.includes(value)) throw new Error('Invalid value for topic ' + topic + ': ' + value);
+          for (const rid of topics[topic].rule_ids) overrides.set(rid, { topic, value });
+        }
+        for (let i = 0; i < reasons.length; i++) {
+          const setting = overrides.get(reasons[i].rule);
+          if (setting) {
+            reasons[i] = {
+              ...reasons[i],
+              original_level: reasons[i].level,
+              level: setting.value,
+              topic: setting.topic,
+              profile_value: setting.value
+            };
+          }
+        }
+      }
+
       const haram = reasons.filter((r) => r.level === 'haram');
       const doubtful = reasons.filter((r) => r.level === 'doubtful');
-      if (haram.length) return { verdict: 'haram', certified, reasons: [...haram, ...doubtful] };
-      if (certified) return { verdict: 'halal_certified', certified, reasons: doubtful };
-      if (empty) return { verdict: 'unknown', certified, reasons: [] };
-      if (doubtful.length) return { verdict: 'doubtful', certified, reasons: doubtful };
-      return { verdict: 'no_forbidden', certified, reasons: [] };
+      const configured = profile !== null && Object.keys(profile).length > 0;
+      if (haram.length) return { verdict: 'haram', certified, reasons: configured ? reasons : [...haram, ...doubtful] };
+      if (certified) return { verdict: 'halal_certified', certified, reasons: configured ? reasons : doubtful };
+      if (empty) return { verdict: 'unknown', certified, reasons: configured ? reasons : [] };
+      if (doubtful.length) return { verdict: 'doubtful', certified, reasons: configured ? reasons : doubtful };
+      return { verdict: 'no_forbidden', certified, reasons: configured ? reasons : [] };
     }
 
     return { check, normalize, VERDICTS, RULES };
