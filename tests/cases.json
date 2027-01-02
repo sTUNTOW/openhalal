@@ -10052,5 +10052,31 @@
   "name": "IT per bere and bere entro are to drink, not beer",
   "ingredients": "servire per bere fresco. bere entro 3 giorni. non bere caldo. latte",
   "expect": "no_forbidden"
+ },
+
+  {
+  "name": "IT per bere and bere entro are to drink, not beer",
+  "ingredients": "servire per bere fresco. bere entro 3 giorni. non bere caldo. latte",
+  "expect": "no_forbidden"
+ },
+ {
+  "name": "KU Kurmanji pork",
+  "ingredients": "Goştê beraz",
+  "expect": "haram"
+ },
+ {
+  "name": "KU Kurmanji alcohol",
+  "ingredients": "Alkol, av, şekir",
+  "expect": "doubtful"
+ },
+ {
+  "name": "KU Sorani pork",
+  "ingredients": "گۆشتی بەراز، خوێ",
+  "expect": "haram"
+ },
+ {
+  "name": "KU Sorani alcohol",
+  "ingredients": "ئەڵکۆڵ، ئاو، شەکر",
+  "expect": "doubtful"
  }
 ]
