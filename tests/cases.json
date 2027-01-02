@@ -10079,4 +10079,8 @@
   "ingredients": "ئەڵکۆڵ، ئاو، شەکر",
   "expect": "doubtful"
  }
+,
+  {"name": "KU Kurmanji beef should not match pork", "ingredients": "goştê çêlekê", "expect": "no_forbidden"},
+  {"name": "KU Sorani beef should not match pork", "ingredients": "گۆشتی گا", "expect": "no_forbidden"},
+  {"name": "KU Sorani plain ingredients should not match", "ingredients": "شەکر, خوێ", "expect": "no_forbidden"}
 ]

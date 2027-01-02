@@ -22,6 +22,7 @@ OpenHalal reports facts found on the label and classifies them the way most scho
 | `meat` | doubtful | Without halal certification, the slaughter is not guaranteed. The meat of the People of the Book (Qur'an 5:5) is accepted by some scholars, but modern industrial slaughter and stunning are debated. |
 | `meat-flavouring` | doubtful | Usually made without meat, but it can contain meat extract. |
 | Halal label | halal certified | Only a certification label makes OpenHalal say halal, and only if nothing forbidden is on the list. |
+| Kurdish (Kurmanji and Sorani) pork and alcohol vocabulary | varies by ingredient | Kurmanji: [beraz](https://ku.wiktionary.org/wiki/beraz) (pig), [alkol](https://glosbe.com/en/ku/alcohol). Sorani: [بەراز](https://glosbe.com/en/ckb/pig) (pig), [ئەڵکۆڵ](https://govkrd.b-cdn.net/OtherEntities/Kurdish%20Academy/Kurdish/%D8%A8%DA%B5%D8%A7%D9%88%DA%A9%D8%B1%D8%A7%D9%88%DB%95%DA%A9%D8%A7%D9%86/%DA%A9%D8%AA%DB%8E%D8%A8%D8%AE%D8%A7%D9%86%DB%95%DB%8C%20%D9%8A%D9%94%DB%95%D9%84%DB%8C%DA%A9%D8%AA%D8%B1%DB%86%D9%86%DB%8C/4.%20%D9%81%D9%87%E2%80%8C%D8%B1%D9%87%E2%80%8C%D9%86%DA%AF%D9%89%20%D9%86%D8%A7%D9%87%D9%8A%D8%AF.pdf) (alcohol; page 100). |
 
 ### Fatty-acid additive specifications
 
