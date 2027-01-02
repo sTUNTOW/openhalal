@@ -7360,9 +7360,64 @@
   "ingredients": "ganzenvet, zout",
   "expect": "doubtful"
  },
- {
+  {
   "name": "DE Gänseschmalz",
   "ingredients": "Gänseschmalz, Zwiebeln",
+  "expect": "doubtful"
+ },
+ {
+  "name": "NL goose meat",
+  "ingredients": "ganzenvlees, zout",
+  "expect": "doubtful"
+ },
+ {
+  "name": "NL goose liver",
+  "ingredients": "ganzenlever, zout, peper",
+  "expect": "doubtful"
+ },
+ {
+  "name": "NL smoked goose breast",
+  "ingredients": "gerookte ganzenborst",
+  "expect": "doubtful"
+ },
+ {
+  "name": "NL goose thighs",
+  "ingredients": "ganzendijen, zout",
+  "expect": "doubtful"
+ },
+ {
+  "name": "NL goose pate",
+  "ingredients": "ganzenpaté",
+  "expect": "doubtful"
+ },
+ {
+  "name": "DE roast goose",
+  "ingredients": "Gänsebraten",
+  "expect": "doubtful"
+ },
+ {
+  "name": "DE goose giblets",
+  "ingredients": "Gänseklein",
+  "expect": "doubtful"
+ },
+ {
+  "name": "DE goose stomach",
+  "ingredients": "Gänsemagen",
+  "expect": "doubtful"
+ },
+ {
+  "name": "DE goose fat from geese",
+  "ingredients": "Fett von Gänsen",
+  "expect": "doubtful"
+ },
+ {
+  "name": "DE goose meat ae spelling",
+  "ingredients": "Gaensefleisch",
+  "expect": "doubtful"
+ },
+ {
+  "name": "DE goose fat ae spelling",
+  "ingredients": "Gaenseschmalz",
   "expect": "doubtful"
  }
 ]
